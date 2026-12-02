@@ -1,0 +1,9 @@
+timelines:
+  - regime: US-INBOUND-CFIUS
+    path_declaration: [{stage: assessment, days: 30}]
+    path_notice: [{stage: review, days: 45}, {stage: investigation, days: 45}, {stage: presidential, days: 15}]
+  - regime: US-OUTBOUND-OISP
+    path: [{stage: notification_after_close, days: 30}]
+  - regime: CN-OUTBOUND-NDRC-NEW
+    path: [{stage: preliminary_report, days: null}, {stage: approval_or_filing, days: null}]
+    note: "exact statutory clocks to be filled in P0"

@@ -1,0 +1,23 @@
+@page { size: A4; margin: 2.4cm; @bottom-center { content: counter(page); } }
+html { direction: rtl; }
+body {
+  direction: rtl; text-align: justify;
+  font-family: "Vazirmatn", "Noto Naskh Arabic", serif;
+  font-size: 11pt; line-height: 1.85; color: #1a1a1a;
+}
+h1, h2, h3, h4 { font-family: "Vazirmatn", sans-serif; line-height: 1.4; }
+h1 { font-size: 19pt; border-bottom: 2px solid #333; padding-bottom: 4pt; }
+h2 { font-size: 15pt; } h3 { font-size: 12.5pt; }
+table { direction: rtl; border-collapse: collapse; width: 100%; margin: 10pt 0; font-size: 9.5pt; }
+th, td { border: 1px solid #999; padding: 4pt 6pt; vertical-align: top; }
+th { background: #f0f0f0; }
+blockquote { border-right: 3px solid #888; padding-right: 10pt; color: #444; }
+sup { font-size: 8pt; color: #0050a0; }
+.endnotes { font-size: 9pt; border-top: 1px solid #ccc; margin-top: 14pt; padding-top: 8pt; }
+.endnotes ol { padding-right: 16pt; }
+/* Bluebook citations are LTR embedded in RTL text */
+.bb, code, .ltr { direction: ltr; unicode-bidi: embed; font-family: "Times New Roman", serif; }
+code { font-family: "Courier New", monospace; font-size: 9pt; }
+.status-inforce { color: #1a7f37; } .status-pending { color: #b58900; } .status-proposed { color: #c0392b; }
+.cover { text-align: center; page-break-after: always; }
+.chapter { page-break-before: always; }

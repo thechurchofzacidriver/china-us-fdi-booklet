@@ -1,0 +1,959 @@
+snapshot_date: '2026-11-29'
+staleness_gate_days: 30
+p0_run_on: '2026-11-29'
+errata:
+- id: ERR-01
+  was: جریمه تا ۱٪ ارزش معامله، منسوب به تدابیر NDRC
+  now: 'فرمان ۸۳۷ مادهٔ ۲۷: پلکان ۱‰–۵‰ و ۵‰–۱۰‰ از مبلغ سرمایه‌گذاری (投资额)؛ سقف ۱٪ فقط در صورت استنکاف'
+  severity: material
+  corrected_claim: CLM-CN-SC837-ART27
+- id: ERR-02
+  was: 'چهار کشور افزوده‌شده: کوبا، ایران، کرهٔ شمالی، روسیه'
+  now: پنج کشور در متن قانون؛ ونزوئلا (رژیم مادورو) نیز منصوص است اما فعلاً بی‌مصداق
+  severity: material
+  corrected_claim: CLM-COINS-VENEZUELA
+- id: ERR-03
+  was: بیوتک به‌عنوان بخش افزوده‌شده در کنار سایر بخش‌های قانونی
+  now: قانون پنج حوزه را نام می‌برد؛ بیوتک افزودهٔ اختیار وزیر است، نه حکم قانون
+  severity: material
+  corrected_claim: CLM-COINS-SECTORS-5
+- id: ERR-04
+  was: گسترش محدودیت AI به «ابرهوش» به‌عنوان یک انبساط ماهوی
+  now: بخش عمده جانشینی واژگانی mandat‌شده توسط EO 14434؛ انبساط ماهوی جداست (ممنوعیت هر SI + حذف لایهٔ
+    اعلام)
+  severity: material
+  corrected_claim: CLM-SI-RENAME
+- id: ERR-05
+  was: قاعدهٔ نهایی OISP «منتشر ۲۸ اکتبر ۲۰۲۴»
+  now: صادرشده ۲۸ اکتبر ۲۰۲۴؛ منتشرشده در Federal Register در ۱۵ نوامبر ۲۰۲۴ (89 FR 90398)
+  severity: citation
+  corrected_claim: CLM-OISP-850
+- id: ERR-06
+  was: فرمان ۸۳۷ وضعیت adopted_pending
+  now: لازم‌الاجرا از ۱ ژوئیه ۲۰۲۶ → in_force
+  severity: status
+  corrected_claim: CLM-CN-SC837
+- id: ERR-07
+  was: مسیر بازار سرمایه در چین بسته است در برابر آمریکا باز (فصل ۷، عدم‌تقارن ۲)
+  now: 'Order 49 art. 73: معافیت کانال‌محور (QDII/港股通/跨境理财通) با استثنای کنترل یا مضرب صحیح ۱۰٪'
+  severity: material
+  affected:
+  - chapters/c7.md §7.7
+  fix: chapters/c7-patch.md
+- id: ERR-08
+  was: شکاف greenfield به‌عنوان عدم‌تقارن دوطرفه
+  now: Order 49 art. 2(5) و Order 37 art. 2(1) هر دو greenfield را پوشش می‌دهند؛ شکاف فقط در CFIUS است
+  severity: enhancement
+  affected:
+  - chapters/c7.md §7.7
+  fix: chapters/c7-patch.md
+- id: ERR-09
+  was: نرخ بالای توافق‌نامهٔ تسکین به‌عنوان وضعیت جاری CFIUS
+  now: بند 2(g) یادداشت ۲۰۲۵-۰۲-۲۱ دستور توقف تسکین بازپایان برای کشورهای متخاصم را می‌دهد؛ نرخ بالا رویهٔ
+    تاریخی است نه جهت سیاست
+  severity: material
+  affected:
+  - references/01-us-inbound.md
+  - chapters/c3.md
+- id: ERR-10
+  was: برنامهٔ «سرمایه‌گذار شناخته‌شده» (KIP) به‌عنوان مندرج در یادداشت
+  now: متن یادداشت فرایند fast-track را مقرر می‌کند (بند 2(c))؛ نام KIP در متن نیست
+  severity: citation
+  affected:
+  - references/00-snapshot.md
+  - references/01-us-inbound.md
+- id: ERR-11
+  was: شدت ضمانت اجرا بدون دادهٔ اجرایی مقایسه شده بود
+  now: 'پروندهٔ Amidi: جریمه ۲۱۶٫۳٪ مبلغ سرمایه‌گذاری برای تخلف اعلامی؛ سقف چین ۱٪ و تخلف اعلامی بدون
+    جریمهٔ نقدی'
+  severity: enhancement
+  affected:
+  - chapters/c7.md §7.5
+  fix: chapters/c7-patch2.md
+- id: ERR-12
+  was: قاعدهٔ ۵۰٪ وابسته‌ها (سپتامبر ۲۰۲۵) به‌عنوان کنترل فعال 🟢
+  now: معلق از ۲۰۲۵-۱۱-۱۰؛ تمدید تا ۲۰۲۷-۰۱-۱۰ با قاعدهٔ نهایی ۲۰۲۶-۱۱-۰۵ (انتشار ۲۰۲۶-۱۱-۰۹). معلق، نه
+    نسخ‌شده.
+  severity: material
+  affected:
+  - references/05-adjacent.md
+- id: ERR-13
+  was: تلافی چین فقط مواد ۲۳–۲۵ فرمان ۸۳۷
+  now: 'پشتهٔ چهارلایه: فرمان ۸۰۳ (۲۰۲۵-۰۳-۲۳) + ۸۳۴ (۲۰۲۶-۰۳-۳۱) + ۸۳۵ (۲۰۲۶-۰۴-۱۳) + ۸۳۷؛ شامل حق دعوای
+    خصوصی و禁执令'
+  severity: enhancement
+  affected:
+  - references/05-adjacent.md
+  - chapters/c8.md
+- id: ERR-14
+  was: 31 C.F.R. § 560.210(a) به‌عنوان ممنوعیت سرمایه‌گذاری جدید
+  now: § 560.210 = Exempt transactions. بخش درست § 560.207 (Prohibited investment) است؛ متن آن مقید به
+    «except as otherwise authorized» و لنگر آن مالکیت/کنترل دولت ایران است.
+  severity: material
+  affected:
+  - c12.md
+  - c1.md
+  fix: chapters/c12-patch.md
+- id: ERR-15
+  was: E.O. 13902 → 85 Fed. Reg. 2,023
+  now: 85 Fed. Reg. 2,003 (از یادداشت Authority در eCFR pt. 560)
+  severity: citation
+  affected:
+  - c12.md
+- id: ERR-16
+  was: c13-6 → Order 49 arts. 33, 54
+  now: Order 49 art. 54 فقط؛ تدابیر حقیقی در Order 837 art. 33
+  severity: citation
+  affected:
+  - c13.md
+- id: ERR-17
+  was: COINS خزانه‌داری را مکلف به ایجاد فهرست عمومی کرد؛ NPRM نساخت → شکاف قانون–آیین‌نامه
+  now: 50 U.S.C. § 4585(a) فعل «may» دارد — اختیاری است. نساختن، اعمال اختیار قانونی است نه قصور. بند
+    ۳ از هفت خطای طراحی فصل ۱۱ باطل شد.
+  severity: material
+  affected:
+  - c7.md
+  - c11.md
+  - regimes.yaml
+  - claims.yaml
+  fix:
+  - chapters/c7-patch3.md
+  - chapters/c11-patch.md
+- id: ERR-18
+  was: آمریکا نظارت را نهادینه کرده، چین خوداظهاری را تشویق می‌کند (تفاوت نوعی)
+  now: هر دو هر دو را دارند؛ در آمریکا §4581(e)(3) و §4582(b)(5) هر دو الزام قانونی‌اند. تفاوت در کالیبراسیون
+    جریمه است.
+  severity: material
+  affected:
+  - c7.md
+  - c11.md
+- id: ERR-19
+  was: غروب هفت‌ساله فقط احکام Title VIII را می‌گیرد
+  now: '§8505: کل Title LXXXV و همهٔ اصلاحات آن — شامل Subtitle‌های A تا D'
+  severity: scope
+  affected:
+  - c4.md
+  - c13.md
+- id: ERR-20
+  was: Subtitle B با اثر فوری، خوداجرا
+  now: §8511(a) اختیاری («may») و مشروط به احراز شخص؛ کشور مورد نگرانی فقط چین؛ شرط تجمعی فعالیت بخشی
+    دفاعی/نظارتی
+  severity: material
+  affected:
+  - c4.md
+- id: ERR-21
+  was: پنج حوزهٔ فناوری، نیمه‌هادی بدون قید
+  now: '§4589(10)(A)(i) برای ممنوع: «Advanced semiconductor»؛ §4589(7)(A)(i) برای قابل اعلام: بدون advanced'
+  severity: precision
+  affected:
+  - c4.md
+  - c9.md
+claims:
+- id: CLM-CFIUS-FIRRMA
+  claim_fa: FIRRMA صلاحیت CFIUS را به سرمایه‌گذاری غیرکنترلی در کسب‌وکارهای TID گسترش داد.
+  tier: T1
+  confidence: high
+  verification: verified
+  verified_on: '2026-11-29'
+  pin_cite: 50 U.S.C. § 4565; 31 C.F.R. pt. 800
+  source_url: https://www.ecfr.gov/current/title-31/part-800
+  chapters:
+  - 3
+  - 7
+- id: CLM-CFIUS-TID
+  claim_fa: '«سهم عمده»: ۲۵٪ یا بیشتر حق رأی شخص خارجی در کسب‌وکار TID؛ ۴۹٪ یا بیشتر حق رأی دولت‌های یک
+    کشور خارجی در آن شخص خارجی.'
+  tier: T1
+  confidence: high
+  verification: verified
+  verified_on: '2026-11-29'
+  pin_cite: 31 C.F.R. § 800.244
+  source_url: https://www.ecfr.gov/current/title-31/subtitle-B/chapter-VIII/part-800/subpart-B/section-800.244
+  chapters:
+  - 3
+  - 7
+- id: CLM-CFIUS-PROCESS
+  claim_fa: اظهارنامهٔ اجباری دو مبنا دارد (سهم عمده؛ فناوری حیاتی نیازمند مجوز صادرات) و باید ۳۰ روز
+    پیش از تکمیل提交 شود.
+  tier: T1
+  confidence: high
+  verification: verified
+  verified_on: '2026-11-29'
+  pin_cite: 31 C.F.R. § 800.401(b), (c), (g)(2)
+  source_url: https://www.ecfr.gov/current/title-31/part-800/section-800.401
+  chapters:
+  - 3
+  - 7
+- id: CLM-CFIUS-AFIP
+  claim_fa: یادداشت سیاست سرمایه‌گذاری «America First» (۲۱ فوریه ۲۰۲۵) سخت‌گیری علیه سرمایهٔ چینی و بررسی
+    گسترش به greenfield را جهت داد.
+  tier: T1
+  confidence: high
+  verification: verified
+  verify_action: fetch NSPM text; confirm KIP and greenfield-expansion language verbatim
+  source_url: https://www.whitehouse.gov/presidential-actions/2025/02/america-first-investment-policy/
+  verified_on: '2026-11-29'
+  blocking: false
+  chapters:
+  - 3
+  - 7
+  pin_cite: America First Investment Policy memo §§ 2(b),(c),(f),(g),(h), 4 (Feb. 21, 2025)
+- id: CLM-CFIUS-GREENFIELD
+  claim_fa: greenfield خالص عموماً بیرون از صلاحیت CFIUS؛ Part 802 املاک نزدیک تأسیسات را می‌گیرد.
+  tier: T1
+  confidence: high
+  verification: verified
+  verified_on: '2026-11-29'
+  pin_cite: 31 C.F.R. pt. 802
+  source_url: https://www.ecfr.gov/current/title-31/part-802
+  chapters:
+  - 3
+  - 7
+- id: CLM-OISP-EO14105
+  claim_fa: EO 14105 (امضا ۹ اوت ۲۰۲۳؛ انتشار ۱۱ اوت ۲۰۲۳) مبنای OISP.
+  tier: T1
+  confidence: high
+  verification: verified
+  verified_on: '2026-11-29'
+  pin_cite: Exec. Order No. 14,105, 88 Fed. Reg. 54,867 (Aug. 11, 2023)
+  source_url: https://www.federalregister.gov/documents/2023-08-11/2023-17449
+  chapters:
+  - 4
+  - 7
+- id: CLM-OISP-850
+  claim_fa: 'قاعدهٔ نهایی OISP: صادرشده ۲۸ اکتبر ۲۰۲۴، منتشرشده ۱۵ نوامبر ۲۰۲۴، لازم‌الاجرا از ۲ ژانویه
+    ۲۰۲۵؛ سه بخش جاری؛ دو سطح ممنوع/قابل اعلام؛ اعلام تا ۳۰ روز پس از تکمیل.'
+  tier: T1
+  confidence: high
+  verification: verified
+  verified_on: '2026-11-29'
+  pin_cite: 89 Fed. Reg. 90,398 (Nov. 15, 2024); 31 C.F.R. pt. 850
+  source_url: https://www.ecfr.gov/current/title-31/part-850
+  chapters:
+  - 4
+  - 7
+- id: CLM-OISP-GREENFIELD
+  claim_fa: سرمایه‌گذاری greenfield یا سایر توسعهٔ شرکتی در تعریف معاملهٔ مشمول امنیت ملی سمت خروجی آمریکا
+    گنجانده شده است.
+  tier: T1
+  confidence: high
+  verification: verified
+  verified_on: '2026-11-29'
+  pin_cite: COINS Act, Pub. L. 119-60; 91 Fed. Reg. 67,396
+  source_url: https://home.treasury.gov/system/files/206/Fact-Sheet-FAQs-COINS-Act-NPRM.pdf
+  chapters:
+  - 4
+  - 7
+  note: عدم‌تقارن کلیدی با CFIUS — ستون فقرات فصل ۷
+- id: CLM-COINS-ENACT
+  claim_fa: COINS در ۱۸ دسامبر ۲۰۲۵ ضمن FY2026 NDAA تصویب شد؛ Pub. L. 119-60؛ اصلاح‌کنندهٔ قانون تولید
+    دفاعی ۱۹۵۰.
+  tier: T1
+  confidence: high
+  verification: verified
+  verified_on: '2026-11-29'
+  pin_cite: Pub. L. No. 119-60 (Dec. 18, 2025)
+  source_url: https://www.govinfo.gov/app/details/PLAW-119publ60
+  chapters:
+  - 13
+  - 8
+  - 12
+  - 4
+  - 7
+  blocking: false
+- id: CLM-COINS-450
+  claim_fa: 'مهلت قانونی صدور آیین‌نامهٔ اجرایی Subtitle C: ۴۵۰ روز از تصویب = ۱۳ مارس ۲۰۲۷.'
+  tier: T1
+  confidence: high
+  verification: verified
+  verified_on: '2026-11-29'
+  pin_cite: COINS Act Subtitle C; Treasury Fact Sheet FAQ
+  source_url: https://home.treasury.gov/system/files/206/Fact-Sheet-FAQs-COINS-Act-NPRM.pdf
+  computation: date(2025,12,18) + 450 days = 2027-03-13
+  chapters:
+  - 4
+  - 7
+  - 13
+- id: CLM-COINS-SECTORS-5
+  claim_fa: قانون پنج حوزه را نام می‌برد (نیمه‌هادی/میکروالکترونیک، AI، کوانتوم، HPC/ابررایانه، هایپرسونیک)
+    و تعیین پارامتر فنی را به وزیر می‌سپارد؛ بیوتک با اختیار توسعه‌ای وزیر افزوده شده.
+  tier: T1
+  confidence: high
+  verification: verified
+  verified_on: '2026-11-29'
+  pin_cite: COINS Act; Treasury Press Release sb0667; Treasury Fact Sheet
+  source_url: https://home.treasury.gov/news/press-releases/sb0667
+  chapters:
+  - 4
+  - 7
+  - 9
+- id: CLM-COINS-NPRM
+  claim_fa: NPRM صادرشده ۲۲ اکتبر ۲۰۲۶، منتشرشده ۲۶ اکتبر ۲۰۲۶ در 91 FR 67396؛ مهلت نظر ۷ دسامبر ۲۰۲۶؛
+    کدیفیکیشن پیشنهادی در 31 CFR pts. 850–851.
+  tier: T1
+  confidence: high
+  verification: verified
+  verified_on: '2026-11-29'
+  pin_cite: 91 Fed. Reg. 67,396 (Oct. 26, 2026); FR Doc. 2026-21786; Docket TREAS-DO-2026-0595
+  source_url: https://www.federalregister.gov/documents/2026-10-26/2026-21786/outbound-investment-security-program-regulations
+  chapters:
+  - 1
+  - 8
+  - 4
+  - 7
+  - 9
+  - 12
+  blocking: false
+- id: CLM-COINS-VENEZUELA
+  claim_fa: ونزوئلا تحت رژیم مادورو در متن قانون منصوص است؛ اما به‌سبب به‌رسمیت‌شناختن دلسی رودریگس در
+    ۵ مارس ۲۰۲۶، فعلاً مصداق تعریف کشور مورد نگرانی نیست. خزانه‌داری هشدار می‌دهد قاعده می‌تواند بر سرمایه‌گذاری‌های
+    خارج از کشور مورد نگرانی نیز اعمال شود.
+  tier: T1
+  confidence: high
+  verification: verified
+  verified_on: '2026-11-29'
+  pin_cite: COINS Act (country of concern); Treasury Fact Sheet FAQ
+  source_url: https://home.treasury.gov/system/files/206/Fact-Sheet-FAQs-COINS-Act-NPRM.pdf
+  chapters:
+  - 11
+  - 4
+  box: assets/boxes/venezuela.md
+- id: CLM-SI-RENAME
+  claim_fa: 'EO 14434 (۲۹ سپتامبر ۲۰۲۶) دستگاه‌ها را به کاربرد «Super Intelligence/SI» جای «AI» ملزم کرد؛
+    انبساط ماهوی جداست: ممنوعیت توسعهٔ هر سامانهٔ SI و حذف لایهٔ قابل اعلام برای آن.'
+  tier: T1
+  confidence: high
+  verification: verified
+  verified_on: '2026-11-29'
+  pin_cite: Exec. Order No. 14,434, 91 Fed. Reg. 63,129 (Sept. 29, 2026), § 2; Treasury Fact Sheet n.1
+  source_url: https://home.treasury.gov/system/files/206/Fact-Sheet-FAQs-COINS-Act-NPRM.pdf
+  chapters:
+  - 4
+  - 7
+  - 9
+- id: CLM-COINS-LIST-GAP
+  claim_fa: قانون خزانه‌داری را به ایجاد فهرست عمومی و غیرحصری اشخاص خارجی پوشش‌داده‌شده مکلف کرد؛ فکت‌شیت
+    NPRM اعلام می‌کند خزانه‌داری فعلاً قصد ایجاد آن را ندارد.
+  tier: T1
+  confidence: high
+  verification: verified
+  verified_on: '2026-11-29'
+  pin_cite: COINS Act; Treasury Fact Sheet FAQ
+  source_url: https://home.treasury.gov/system/files/206/Fact-Sheet-FAQs-COINS-Act-NPRM.pdf
+  chapters:
+  - 4
+  - 7
+  - 11
+  note: شکاف قانون–آیین‌نامه؛ به واچ‌لیست افزوده شد
+  status: withdrawn
+  withdrawn_reason: §4585(a) اختیاری است؛ شکافی وجود ندارد
+  superseded_by: CLM-COINS-LIST-DISCRETION
+- id: CLM-COINS-SUBTITLE-B
+  claim_fa: Subtitle B اقتدار تحریم شرکت‌های نظامی چینی (31 CFR pt. 586) را گسترش می‌دهد و رئیس‌جمهور
+    را از立即 مجاز به منع سرمایه‌گذاری در سهام/ابزار بدهی اشخاص پوشش‌داده‌شده در چین می‌کند — برخلاف Subtitle
+    C که نیازمند آیین‌نامه است.
+  tier: T1
+  confidence: high
+  verification: verified
+  verify_action: fetch Pub. L. 119-60 Subtitle B text; confirm self-executing scope and whether presidential
+    action is a precondition
+  source_url: https://uscode.house.gov/us/usc/t50/s4581/
+  verified_on: '2026-11-29'
+  blocking: false
+  chapters:
+  - 4
+  - 8
+  note: استخراج NDAA به Title LXXXV نرسید. از فهرست مندرجات S.1071 نشانه‌هایی هست (Subtitle B—Imposition
+    of Sanctions, Sec. 8511–8513) اما تأیید T1 نشده.
+  pin_cite: Pub. L. 119-60 div. H tit. LXXXV §§ 8511–8513, 139 Stat. 1920 (note to 50 U.S.C. § 4581)
+  tags_removable_in:
+  - c4.md
+- id: CLM-CN-SC837
+  claim_fa: '《国务院关于对外投资的规定》 (فرمان ۸۳۷): تصویب در ۸۳مین جلسهٔ اجرایی شورای دولتی ۱۷ آوریل ۲۰۲۶؛ امضا لی
+    چیانگ ۵ مه ۲۰۲۶؛ انتشار ۱ ژوئن؛ اجرا ۱ ژوئیه ۲۰۲۶؛ ۳۴ ماده؛ مبنای قانونی: قانون روابط خارجی و قانون
+    تجارت خارجی.'
+  tier: T1
+  confidence: high
+  verification: verified
+  verified_on: '2026-11-29'
+  pin_cite: 国务院令第837号، مواد ۱، ۲، ۳۴
+  source_url: https://www.mee.gov.cn/zcwj/gwywj/202606/t20260602_1157822.shtml
+  secondary_url: https://english.www.gov.cn/policies/latestreleases/202606/01/content_WS6a1d2e29c6d00ca5f9a0b59e.html
+  chapters:
+  - 8
+  - 5
+  - 7
+  blocking: false
+- id: CLM-CN-SC837-SCOPE
+  claim_fa: 'مادهٔ ۲: سرمایه‌گذار شامل بنگاه‌ها، سایر سازمان‌ها و اشخاص حقیقی مقیم؛ مادهٔ ۳۳: سرمایه‌گذاری
+    در بازارهای مالی خارجی و سرمایه‌گذاری مجدد نیز مشمول؛ مادهٔ ۳۲: هنگ‌کنگ/ماکائو/تایوان به‌قیاس.'
+  tier: T1
+  confidence: high
+  verification: verified
+  verified_on: '2026-11-29'
+  pin_cite: Order 837 arts. 2, 32, 33
+  source_url: https://www.mee.gov.cn/zcwj/gwywj/202606/t20260602_1157822.shtml
+  chapters:
+  - 5
+  - 7
+- id: CLM-CN-SC837-ART15
+  claim_fa: 'مادهٔ ۱۵: نظام بررسی امنیتی سرمایه‌گذاری خارجی، شامل转让 و处分 دارایی‌ها و منافع مرتبط؛ اشخاص
+    مکلف به همکاری و رعایت تصمیم‌اند.'
+  tier: T1
+  confidence: high
+  verification: verified
+  verified_on: '2026-11-29'
+  pin_cite: Order 837 art. 15
+  source_url: https://www.mee.gov.cn/zcwj/gwywj/202606/t20260602_1157822.shtml
+  chapters:
+  - 5
+  - 7
+- id: CLM-CN-SC837-ART27
+  claim_fa: 'مادهٔ ۲۷: جریمهٔ پلکانی ۱‰–۵‰ و ۵‰–۱۰‰ از مبلغ سرمایه‌گذاری (投资额)؛ سقف ۱٪ فقط در استنکاف؛
+    جریمهٔ شخصی ۲۰–۱۰۰ هزار یوان؛ عدم پذیرش درخواست تا ۳ سال؛ منع فعالیت ۱–۳ سال.'
+  tier: T1
+  confidence: high
+  verification: verified
+  verified_on: '2026-11-29'
+  pin_cite: Order 837 art. 27; see also art. 28
+  source_url: https://www.mee.gov.cn/zcwj/gwywj/202606/t20260602_1157822.shtml
+  chapters:
+  - 5
+  - 7
+  supersedes: ad-hoc claim '1% of deal value'
+- id: CLM-CN-SC837-ART13
+  claim_fa: 'مادهٔ ۱۳: منع انتقال کالا/فناوری/خدمات/دادهٔ ممنوع یا محدود از طریق گسیل فرامرزی کارکنان
+    فنی، سازمان‌دهی کار در خارج، راهنمایی فنی و آموزش فرامرزی — معادل چینی صادرات تلقی‌شده.'
+  tier: T1
+  confidence: high
+  verification: verified
+  verified_on: '2026-11-29'
+  pin_cite: Order 837 art. 13
+  source_url: https://www.mee.gov.cn/zcwj/gwywj/202606/t20260602_1157822.shtml
+  chapters:
+  - 5
+  - 7
+  - 8
+  - 9
+- id: CLM-CN-SC837-ART22
+  claim_fa: 'مادهٔ ۲۲: ارائهٔ دلیل یا مواد به خارج در داوری/دادرسی/تحقیقات خارجی، تابع قوانین اسرار دولتی،
+    امنیت داده، اطلاعات شخصی، صادرات فناوری و کنترل صادرات؛ در موارد لازم، اجازهٔ مرجع صالح.'
+  tier: T1
+  confidence: high
+  verification: verified
+  verified_on: '2026-11-29'
+  pin_cite: Order 837 art. 22
+  source_url: https://www.mee.gov.cn/zcwj/gwywj/202606/t20260602_1157822.shtml
+  chapters:
+  - 11
+  - 5
+  - 7
+  - 8
+  note: مبنای تعارض تکالیف با تسکین CFIUS
+- id: CLM-CN-SC837-RETALIATION
+  claim_fa: مواد ۲۳–۲۵:调查 موانع سرمایه‌گذاری؛ فهرست‌های تلافی تحت قانون مقابله با تحریم‌های خارجی؛ اختیار
+    ممنوعیت/محدودیت سرمایه‌گذاری طرف خارجی در چین و تسرّی به نهادهای تحت کنترل او.
+  tier: T1
+  confidence: high
+  verification: verified
+  verified_on: '2026-11-29'
+  pin_cite: Order 837 arts. 23, 24, 25; 《反外国制裁法》(2021)
+  source_url: https://www.mee.gov.cn/zcwj/gwywj/202606/t20260602_1157822.shtml
+  chapters:
+  - 5
+  - 7
+  - 11
+  note: بُعد پنجم ماتریس — سپر در برابر صافی
+- id: CLM-CN-ODI49-IDENT
+  claim_fa: '《对外投资管理办法》 (NDRC Order No. 49 of 2026): انتشار ۲۲ اکتبر ۲۰۲۶؛ اجرا ۱ دسامبر ۲۰۲۶؛ نسخ Order
+    11 (2017).'
+  tier: T1
+  confidence: high
+  verification: verified
+  verified_on: '2026-11-29'
+  pin_cite: NDRC Order No. 49 (2026)
+  source_url: https://law.asia/china-outbound-investment-compliance/
+  chapters:
+  - 1
+  - 0
+  - 13
+  - 8
+  - 5
+  - 7
+  note: شناسه و تاریخ‌ها از چند منبع حرفه‌ای همگرا؛ متن رسمی چینی باید fetch شود
+- id: CLM-CN-ODI49-ARTICLES
+  claim_fa: 'مادهٔ ۳۶: پنج تریگر تغییر (سرمایه‌گذار؛ مکان؛ محتوا/مقیاس؛ ۲۰٪ مبلغ یا ۱۰۰ میلیون دلار به‌صورت
+    متوازی؛ سایر) با الزام تکمیل پیش از وقوع. مادهٔ ۷۱: اصالت بر شکل.'
+  tier: T1
+  confidence: high
+  verification: verified
+  verify_action: fetch official NDRC Order 49 Chinese text; confirm arts. 36 and 71 numbering and wording;
+    T3 attribution insufficient under hard rule 4
+  source_url: https://zfxxgk.ndrc.gov.cn/web/iteminfo.jsp?id=20667
+  verified_on: '2026-11-29'
+  blocking: false
+  chapters:
+  - 5
+  - 7
+  provisional_in: []
+  pin_cite: Order 49 arts. 36, 71
+- id: CLM-CN-ODI49-REPORTING
+  claim_fa: حذف آستانهٔ ۳۰۰ میلیون دلاری گزارش سرمایه‌گذاری مجدد؛ گزارش ≥۱۰ روز کاری پیش از اجرا؛ پروژهٔ
+    ≥۱۰۰ میلیون دلار یا مؤثر بر روابط خارجی → گزارش پیش از امضا/تعهد؛ گزارش اتمام/خاتمه تا ۱۰ روز کاری؛
+    گزارش سالانه تا ۳۰ ژوئن.
+  tier: T1
+  confidence: high
+  verification: verified
+  verify_action: confirm against official Order 49 text; corroborated by Han Kun and Geopolitechs
+  source_url: https://zfxxgk.ndrc.gov.cn/web/iteminfo.jsp?id=20667
+  verified_on: '2026-11-29'
+  blocking: false
+  chapters:
+  - 5
+  - 7
+  provisional_in: []
+  pin_cite: Order 49 arts. 14, 41, 42, 53, 54
+- id: CLM-CN-NDRC11
+  claim_fa: 'Order 11 (۲۰۱۷، اجرا ۱ مارس ۲۰۱۸): حساس→核准، غیرحساس→备案؛ آستانهٔ گزارش ۳۰۰ میلیون دلار برای
+    سرمایه‌گذاری مجدد.'
+  tier: T1
+  confidence: high
+  verification: verified
+  verified_on: '2026-11-29'
+  pin_cite: NDRC Order No. 11 (2017), repealed effective Dec. 1, 2026
+  source_url: https://ustr.gov/sites/default/files/files/Press/Releases/2026/SECP%20301%20China%20report.pdf
+  chapters:
+  - 5
+- id: CLM-CN-SAFE37
+  claim_fa: SAFE Circular 37 (۲۰۱۴) ثبت ارزی SPV اشخاص حقیقی مقیم را پوشش می‌داد؛ هدف制度ی آن سرمایه‌گذاری
+    رفت‌وبرگشتی بود، نه مجرای عمومی سرمایه‌گذاری مستقیم حقیقی.
+  tier: T1
+  confidence: high
+  verification: verified
+  verified_on: '2026-11-29'
+  pin_cite: SAFE Circular 37 (2014)
+  source_url: https://www.lexology.com/library/detail.aspx?g=f5358dcf-33a0-4e72-a994-35f81fcd1c3d
+  chapters:
+  - 5
+  - 7
+- id: CLM-CN-FIL
+  claim_fa: FIL از ۱ ژانویه ۲۰۲۰؛ رفتار ملی پیش از استقرار + فهرست منفی.
+  tier: T1
+  confidence: high
+  verification: verified
+  verify_action: fetch FIL official text + latest negative list version and date
+  source_url: https://npcobserver.com/wp-content/uploads/2023-09-2019-Foreign-Investment-Law_Gazette.pdf
+  verified_on: '2026-11-29'
+  blocking: false
+  chapters:
+  - 6
+  - 7
+  pin_cite: FIL art. 4
+- id: CLM-CN-ORDER37
+  claim_fa: تدابیر بررسی امنیتی سرمایه‌گذاری خارجی (Order 37) از ۱۸ ژانویه ۲۰۲۱؛ دو لایه.
+  tier: T1
+  confidence: high
+  verification: verified
+  verify_action: fetch Order 37 text; confirm two-tier scope and actual-control test
+  source_url: https://www.mofcom.gov.cn/dl/file/20211203230801.pdf
+  verified_on: '2026-11-29'
+  blocking: false
+  chapters:
+  - 6
+  - 7
+  pin_cite: Order 37 arts. 2, 4, 7–9, 12, 16–19, 22
+- id: CLM-CN-DATA
+  claim_fa: DSL/PIPL بر خروج فرامرزی داده شرط می‌گذارند؛ VIE وضعیت خاکستری.
+  tier: T1
+  confidence: high
+  verification: pending
+  verify_action: confirm DSL/PIPL cross-border provisions and current implementing rules
+  source_url: null
+  verified_on: null
+  blocking: true
+  chapters:
+  - 6
+  - 8
+  note: DSL/PIPL هنوز T1 نشده؛ فصل ۸ را مسدود می‌کند
+  superseded_by: CLM-CN-CAC16
+  status: superseded
+- id: CLM-IRAN-DELTA
+  claim_fa: افزودن ایران به COINS اثر عملی حاشیه‌ای دارد چون ایران از پیش تحت تحریم جامع سرمایه‌گذاری
+    است (31 CFR § 560.207، E.O. 13846، E.O. 13902، E.O. 13599)؛ اما مبنای حقوقی را از اقتدار اجرایی به
+    قانون دائمی منتقل می‌کند.
+  tier: T2
+  confidence: high
+  verification: verified
+  verify_action: map existing US sanctions authorities on Iran vs COINS/OISP coverage; assess marginal
+    effect; note Venezuela precedent shows designation ≠ applicability
+  source_url: https://www.ecfr.gov/current/title-31/part-560/section-560.207
+  verified_on: '2026-11-29'
+  blocking: false
+  chapters:
+  - 12
+  pin_cite: 31 C.F.R. § 560.207; Exec. Order Nos. 13,846, 13,902, 13,599; COINS Act definition of country
+    of concern
+- id: CLM-CN-ODI49-FULL
+  claim_fa: 'Order 49: ۷۶ ماده، ۶ فصل؛ تصویب ۲۰۲۶-۱۰-۱۵، امضا ۲۰۲۶-۱۰-۱۶، انتشار ۲۰۲۶-۱۰-۲۲، اجرا ۲۰۲۶-۱۲-۰۱؛
+    نسخ Order 11.'
+  tier: T1
+  confidence: high
+  verification: verified
+  verified_on: '2026-11-29'
+  pin_cite: NDRC Order No. 49 (2026), arts. 1, 76
+  source_url: https://www.ndrc.gov.cn/xxgk/zcfb/fzggwl/202610/t20261022_1408298.html
+  chapters:
+  - 5
+  - 7
+- id: CLM-CN-ODI49-ART73
+  claim_fa: 'معافیت سبد کانال‌محور: QDII/港股通/跨境理财通 از核准/备案/报告 مستثنا، مگر تحصیل کنترل یا رسیدن سهام/حق
+    رأی به مضرب صحیح ۱۰٪ یا موارد معین NDRC.'
+  tier: T1
+  confidence: high
+  verification: verified
+  verified_on: '2026-11-29'
+  pin_cite: Order 49 art. 73
+  source_url: https://zfxxgk.ndrc.gov.cn/web/iteminfo.jsp?id=20667
+  chapters:
+  - 5
+  - 7
+- id: CLM-CN-ODI49-ART35
+  claim_fa: 'قفل سه‌گانه: بدون核准文件/备案通知书 معتبر، ارز و گمرک تشریفات نمی‌کنند و بنگاه مالی تسویه/تأمین مالی/ضمانت
+    نمی‌دهد.'
+  tier: T1
+  confidence: high
+  verification: verified
+  verified_on: '2026-11-29'
+  pin_cite: Order 49 arts. 35, 66
+  source_url: https://zfxxgk.ndrc.gov.cn/web/iteminfo.jsp?id=20667
+  chapters:
+  - 5
+  - 7
+- id: CLM-CN-NEGLIST
+  claim_fa: فهرست منفی نسخهٔ ۲۰۲۴ (Order 23)، اجرا ۲۰۲۴-۱۱-۰۱؛ ۳۱→۲۹ قلم؛ محدودیت تولید کاملاً حذف؛ کانون
+    مانع به مرحلهٔ مجوز فعالیت جابه‌جا شد.
+  tier: T1
+  confidence: high
+  verification: verified
+  verified_on: '2026-11-29'
+  pin_cite: NDRC & MOFCOM Order No. 23 (2024)
+  source_url: https://www.ndrc.gov.cn/xxgk/zcfb/fzggwl/202409/P020240907514493057643.pdf
+  chapters:
+  - 6
+- id: CLM-CN-ORDER37-ART22-GAP
+  claim_fa: بررسی امنیتی خرید سهام بورسی به تدابیر CSRC + دفتر مکانیزم واگذار شده؛ وضعیت صدور نامعلوم.
+  tier: T1
+  confidence: medium
+  verification: confirmed-gap
+  blocking: false
+  chapters:
+  - 6
+  - 13
+  note: متن ماده ۲۲ تأیید شد (ارجاع به مقررات CSRC با هماهنگی دفتر سازوکار). جست‌وجوی ۲۰۲۶-۱۱-۲۹ مقررهٔ
+    اجرایی نیافت؛ این نبودِ شواهد است، نه اثبات نبود.
+  source_url: https://com.gd.gov.cn/attachment/0/510/510766/4072838.pdf
+- id: CLM-COINS-STRUCTURE
+  claim_fa: COINS در Title LXXXV NDAA؛ Subtitle C، Title VIII جدید به DPA 1950 می‌افزاید (50 U.S.C. §§
+    4581–4589)؛ آیین‌نامهٔ پیشنهادی در Part 851 مستقل.
+  tier: T1
+  confidence: high
+  verification: verified
+  verified_on: '2026-11-29'
+  pin_cite: Pub. L. 119-60 tit. LXXXV subtit. C
+  source_url: https://www.govinfo.gov/app/details/PLAW-119publ60
+  chapters:
+  - 4
+- id: CLM-COINS-SUNSET
+  claim_fa: احکام Title VIII پس از هفت سال منقضی می‌شوند مگر تمدید کنگره (۲۰۳۲-۱۲-۱۸).
+  tier: T1
+  confidence: high
+  verification: verified
+  blocking: false
+  chapters:
+  - 4
+  - 13
+  verified_on: '2026-11-29'
+  pin_cite: Pub. L. 119-60 § 8505
+  computed_date: '2032-12-18'
+  scope: کل Title LXXXV + همهٔ اصلاحات
+  source_url: https://www.govinfo.gov/app/details/PLAW-119publ60
+- id: CLM-OISP-ENFORCEMENT
+  claim_fa: 'نخستین جریمهٔ مدنی OISP: صدور ژوئیه ۲۰۲۶، اعلام ۷ اکتبر ۲۰۲۶؛ ۲۰۰٬۰۰۰ دلار علیه Amidi LLC
+    برای عدم اعلام سرمایه‌گذاری ۱۹ آوریل ۲۰۲۵ صندوق چینی تحت کنترل به مبلغ ≈۹۲٬۴۷۸ دلار در Noematrix؛
+    کشف از پایش بازار.'
+  tier: T1
+  confidence: high
+  verification: verified
+  verified_on: '2026-11-29'
+  pin_cite: Treasury Press Release (Oct. 7, 2026); Treasury OISP Enforcement page
+  source_url: https://home.treasury.gov/news/press-releases/sb0652
+  chapters:
+  - 4
+  - 7
+  - 11
+- id: CLM-OISP-AI-THRESHOLDS
+  claim_fa: 'آستانه‌های جاری AI: ممنوع >۱۰^۲۵ (یا >۱۰^۲۴ با دادهٔ توالی زیستی)؛ قابل اعلام >۱۰^۲۳ یا کاربردهای
+    معین؛ معافیت fine-tuning داخلی غیرتجاری.'
+  tier: T1
+  confidence: high
+  verification: verified
+  verified_on: '2026-11-29'
+  pin_cite: 31 C.F.R. §§ 850.208, 850.217(d), 850.224(j)–(k), 850.217 note 3
+  source_url: https://www.law.cornell.edu/cfr/text/31/850.217
+  chapters:
+  - 4
+  - 9
+- id: CLM-CFIUS-REALESTATE
+  claim_fa: 'Part 802: نزدیکی ۱ مایل، برد گسترده ۹۹ مایل؛ پیوست A چهار بخش شامل مناطق فراساحلی؛ هزینهٔ
+    ثبت پلکانی تا ۳۰۰٬۰۰۰ دلار.'
+  tier: T1
+  confidence: high
+  verification: verified
+  verified_on: '2026-11-29'
+  pin_cite: 31 C.F.R. §§ 802.211, 802.236, 802.1101, pt. 802 app. A
+  source_url: https://www.ecfr.gov/current/title-31/part-802
+  chapters:
+  - 3
+  - 7
+- id: CLM-CFIUS-STATS
+  claim_fa: 'گزارش سالانهٔ CFIUS برای ۲۰۲۵ (۲۰۲۶-۰۸-۰۷): ۳۴۷ اعلان و اظهارنامه؛ ۶۷٪ معاملات متمایز در
+    ارزیابی ۳۰‌روزه یا بررسی اولیهٔ ۴۵‌روزه ترخیص شد.'
+  tier: T1
+  confidence: high
+  verification: verified
+  blocking: false
+  chapters:
+  - 3
+  - 11
+  verified_on: '2026-11-29'
+  source_url: https://home.treasury.gov/news/press-releases/sb0599
+  pin_cite: Treasury Press Release (Aug. 7, 2026); CY2025 CFIUS Annual Report
+- id: CLM-EAR-AFFILIATES
+  claim_fa: 'قاعدهٔ وابسته‌ها: IFR مؤثر ۲۰۲۵-۰۹-۲۹ (انتشار FR ۲۰۲۵-۰۹-۳۰)؛ تعلیق یک‌ساله ۲۰۲۵-۱۱-۱۰ تا
+    ۲۰۲۶-۱۱-۰۹؛ تمدید تا ۲۰۲۷-۰۱-۱۰ با قاعدهٔ نهایی منتشرشده در ۲۰۲۶-۱۱-۰۹. معلق نه نسخ.'
+  tier: T1
+  confidence: high
+  verification: verified
+  verified_on: '2026-11-29'
+  pin_cite: FR Doc. 2025-19846 (90 Fed. Reg. 50,857); FR Doc. 2026-22793 (Nov. 9, 2026)
+  chapters:
+  - 2
+  - 10
+  - 11
+  - 7
+  - 8
+  - 13
+  blocking: false
+  source_urls:
+  - https://www.govinfo.gov/content/pkg/FR-2025-11-12/html/2025-19846.htm
+  - https://public-inspection.federalregister.gov/2026-22793.pdf
+  verification_note: شمارهٔ صفحهٔ 91 Fed. Reg. 70,789 فقط از منبع ثانویه (NatLawReview) آمده؛ در متن نیاید.
+- id: CLM-CN-ORDER803
+  claim_fa: فرمان ۸۰۳، ۲۲ ماده، اجرا ۲۰۲۵-۰۳-۲۳؛ مادهٔ ۹ ابزارها شامل منع سرمایه‌گذاری در چین و منع ارائهٔ
+    داده؛ مادهٔ ۱۸ حق دعوای خصوصی؛ مادهٔ ۱۹ منع اجرای احکام.
+  tier: T1
+  confidence: high
+  verification: verified
+  verified_on: '2026-11-29'
+  pin_cite: State Council Order No. 803, arts. 9, 13, 17, 18, 19
+  source_url: https://www.moj.gov.cn/pub/sfbgw/gwxw/xwyw/202503/t20250324_516274.html
+  chapters:
+  - 7
+  - 8
+  - 11
+- id: CLM-CN-ORDER834
+  claim_fa: فرمان ۸۳۴، انتشار و اجرا ۲۰۲۶-۰۳-۳۱؛ فهرست حوزه‌های کلیدی، پایش ریسک، تحقیق دربارهٔ اقدامات
+    تبعیض‌آمیز.
+  tier: T1
+  confidence: high
+  verification: verified
+  blocking: false
+  chapters:
+  - 7
+  - 8
+  tagged_in_chapters:
+  - 1
+  - 2
+  - 8
+  - 11
+  verified_on: '2026-11-29'
+  source_url: https://www.gov.cn/zhengce/content/202604/content_7064837.htm
+  pin_cite: 国令第834号, arts. 7, 9, 10, 14-16, 18 (signed Mar. 31, 2026; in force on promulgation; published
+    Apr. 7, 2026)
+- id: CLM-CN-ORDER835
+  claim_fa: 'فرمان ۸۳۵ (امضا ۲۰۲۶-۰۴-۰۷، انتشار و اجرا ۲۰۲۶-۰۴-۱۳؛ ۲۰ ماده): شناسایی به‌دست «国务院法治部门»
+    (وزارت دادگستری)، فهرست موجودیت‌های خبیث، دستور منع اجرا، دعوای مدنی.'
+  tier: T1
+  confidence: high
+  verification: verified
+  blocking: false
+  chapters:
+  - 7
+  - 8
+  - 11
+  tagged_in_chapters:
+  - 1
+  - 2
+  - 8
+  - 11
+  verified_on: '2026-11-29'
+  source_url: https://www.gov.cn/zhengce/content/202604/content_7065398.htm
+  pin_cite: 国令第835号, arts. 6, 8, 13, 14, 17
+- id: CLM-CN-CAC16
+  claim_fa: 'CAC Order 16، ۱۴ ماده، اجرا ۲۰۲۴-۰۳-۲۲؛ آستانه‌ها: ارزیابی امنیتی ≥۱ میلیون غیرحساس یا ≥۱۰
+    هزار حساس یا هر حجم برای CII؛ قرارداد استاندارد ۱۰۰ هزار تا <۱ میلیون غیرحساس یا <۱۰ هزار حساس؛ معافیت
+    <۱۰۰ هزار غیرحساس؛ اعتبار ارزیابی ۳ سال.'
+  tier: T1
+  confidence: high
+  verification: verified
+  verified_on: '2026-11-29'
+  pin_cite: CAC Order No. 16, arts. 5, 7, 8, 9, 13
+  source_url: https://www.cac.gov.cn/2024-03/22/c_1712776611775634.htm
+  chapters:
+  - 8
+- id: CLM-BIOSECURE
+  claim_fa: BIOSECURE به‌عنوان بخش ۸۵۱ NDAA ۲۰۲۶ تصویب ۲۰۲۵-۱۲-۱۸؛ محدودیت تدارکات و کمک فدرال؛ مهلت فهرست
+    OMB تا ۲۰۲۶-۱۲-۱۸.
+  tier: T1
+  confidence: high
+  verification: verified
+  blocking: false
+  chapters:
+  - 9
+  - 13
+  - 2
+  verified_on: '2026-12-02'
+  verified_note: متن بخش ۸۵۱ از govinfo خوانده شد؛ (a) ممنوعیت، (c) اجرا ۶۰ روز پس از اصلاح FAR و دورهٔ پنج‌ساله، (f)(1) مهلت یک‌ساله برای فهرست OMB.
+  pin_cite: Pub. L. No. 119-60, § 851 (Dec. 18, 2025)
+  source_url: https://www.govinfo.gov/content/pkg/PLAW-119publ60/html/PLAW-119publ60.htm
+- id: CLM-IRAN-EO-CITES
+  claim_fa: 'ممنوعیت سرمایه‌گذاری جدید در ایران: 31 CFR § 560.207، مقید به استثنائات مجوز، لنگر مالکیت/کنترل
+    دولت ایران. پین‌سایت EO 13599/13846/13902 از یادداشت Authority در eCFR pt. 560 تأیید شد.'
+  tier: T1
+  confidence: high
+  verification: verified
+  blocking: false
+  affected:
+  - chapters/c12.md
+  tagged_in_chapters:
+  - 1
+  - 12
+  tag_applied: false
+  verified_on: '2026-11-29'
+  pin_cite: 31 C.F.R. § 560.207; authority note to 31 C.F.R. pt. 560
+  source_url: https://www.ecfr.gov/current/title-31/part-560/section-560.207
+  tags_removable_in:
+  - c1.md
+  - c12.md
+  chapters:
+  - 1
+  - 12
+- id: CLM-IRAN-EO13871
+  claim_fa: E.O. 13871 (۸ مه ۲۰۱۹؛ بخش آهن، فولاد، آلومینیوم و مس) در 31 C.F.R. Part 562 اجرا می‌شود،
+    نه مبنای ITSR (Part 560)؛ ابزار آن تحریم معاملات مهم در این بخش‌هاست.
+  tier: T1
+  confidence: high
+  verification: verified
+  blocking: false
+  verified_on: '2026-11-29'
+  source_url: https://www.govinfo.gov/content/pkg/FR-2019-08-07/html/2019-16842.htm
+  pin_cite: 84 Fed. Reg. 20,761 (May 10, 2019); 84 Fed. Reg. 38,545 (Aug. 7, 2019)
+  chapters:
+  - 12
+  verify_action: از استدلال اصلی فصل ۱۲ حذف شد؛ در صورت نیاز باید جدا fetch شود
+- id: CLM-COINS-LIST-DISCRETION
+  claim_fa: §4585(a) ایجاد پایگاه عمومی را اختیاری کرده؛ بند (d) غیرحصری بودن را تصریح می‌کند؛ بار تحقیق
+    قانوناً بر دوش سرمایه‌گذار است.
+  tier: T1
+  confidence: high
+  verification: verified
+  verified_on: '2026-11-29'
+  pin_cite: 50 U.S.C. § 4585(a), (d)
+  chapters:
+  - 4
+  - 7
+  - 11
+  source_url: https://uscode.house.gov/us/usc/t50/s4581/
+- id: CLM-COINS-PROCEDURAL-SAFEGUARDS
+  claim_fa: بار اثبات بر دوش وزیر (§4581(e)(5), §4582(b)(3))؛ الزام لحاظ خودافشایی و مقررکردن شکل نامه
+    (§4581(e)(3))؛ الزام کم‌بارترین گزینه (§4581(e)(4))؛ الزام فرایند شناسایی معاملات اعلام‌نشده (§4582(b)(5)).
+  tier: T1
+  confidence: high
+  verification: verified
+  verified_on: '2026-11-29'
+  pin_cite: 50 U.S.C. §§ 4581(e)(3)–(5), 4582(b)(3), (5)
+  chapters:
+  - 4
+  - 7
+  - 11
+  source_url: https://uscode.house.gov/us/usc/t50/s4581/
+- id: CLM-COINS-SUBTITLE-D
+  claim_fa: '§8531: گزارش دوسالانه (۲ سال سپس ۶ سال) دربارهٔ ورود اشخاص فهرست‌های MEU/1260H/Entity List/FCC
+    Covered List/UFLPA به NS-CMIC؛ الزام اشتراک اطلاعات بین‌دستگاهی.'
+  tier: T1
+  confidence: high
+  verification: verified
+  verified_on: '2026-11-29'
+  pin_cite: Pub. L. 119-60 § 8531(a)(1)–(2)
+  chapters:
+  - 4
+  - 8
+  source_url: https://www.govinfo.gov/app/details/PLAW-119publ60
+- id: CLM-COINS-GREENFIELD-STATUTORY
+  claim_fa: 'greenfield در متن قانون آمده: §4589(4)(A)(v) تحصیل/اجاره/توسعهٔ عملیات، زمین، ملک یا دارایی
+    در کشور مورد نگرانی که به تأسیس شخص پوشش‌داده‌شده یا فعالیت فناوری ممنوع/قابل اعلام بیانجامد.'
+  tier: T1
+  confidence: high
+  verification: verified
+  verified_on: '2026-11-29'
+  pin_cite: 50 U.S.C. § 4589(4)(A)(v)
+  note: تعریف قانونی قطعی است؛ الزام عملیاتی منتظر آیین‌نامه (§4581(a) «in accordance with regulations»)
+  chapters:
+  - 4
+  - 7
+  - 9
+  - 10
+  source_url: https://uscode.house.gov/us/usc/t50/s4581/
+- id: CLM-COINS-LP-AGGREGATION
+  claim_fa: سقف de minimis سرمایه‌گذار LP باید در مجموع همهٔ ابزارهای سرمایه‌گذاری و هم‌سرمایه‌گذاری صندوق
+    سنجیده شود.
+  tier: T1
+  confidence: high
+  verification: verified
+  verified_on: '2026-11-29'
+  pin_cite: 50 U.S.C. § 4589(4)(B)(iii)(III)(aa)
+  chapters:
+  - 4
+  - 11
+  source_url: https://uscode.house.gov/us/usc/t50/s4581/
+- id: CLM-CN-ORDER835-SCOPE
+  claim_fa: متن رسمی فرمان ۸۳۵ (۲۰ ماده) نامی از هنگ‌کنگ، ماکائو یا مناطق ویژهٔ اداری نمی‌برد؛ اثر این سکوت تحلیل نشده است.
+  tier: T1
+  confidence: high
+  verification: confirmed-gap
+  blocking: false
+  chapters:
+  - 8
+  verified_on: '2026-12-02'
+  source_url: https://www.gov.cn/zhengce/content/202604/content_7065398.htm
+- id: CLM-CFIUS-STATS-DETAIL
+  claim_fa: '۲۰۲۵: ۱۴۰ اظهارنامه (۷ املاک، ۵۱ اجباری) و ۲۰۷ اعلان (۱۱۴ بررسی تکمیلی)؛ ۱۵ اعلان با توافق/دستور تسکین بسته شد؛ ۶۱ پس‌گرفته (۵۱ بازتسلیم)؛ ۲۳۴ توافق تسکین زیر پایش؛ چین (با هنگ‌کنگ): ۳۳ اعلان (۱۷٪ شمارش مبدأ) و ۵ اظهارنامه.'
+  tier: T1
+  confidence: high
+  verification: verified
+  blocking: false
+  chapters:
+  - 3
+  - 11
+  verified_on: '2026-12-02'
+  pin_cite: CFIUS Annual Report to Congress CY 2025, at 4-5, 10, 14, 26, 38
+  source_url: https://home.treasury.gov/news/press-releases/sb0599
+patches_applied:
+- patch-round2
+- patch-round3
+- patch-round4
+- final-patch
+- patch-round5-fixes
+- patch-round6-endnotes
+- patch-round8-verified
+- patch-round9-titleviii

@@ -1,0 +1,45 @@
+# ثبت وضعیت ارجاع پس از افزودن پانوشت به c1 و c2
+citation_registry:
+  verified_cites:            # برای بررسی lint_v2 شمارهٔ ۲
+    - "89 Fed. Reg. 90,398"
+    - "91 Fed. Reg. 67,396"
+    - "91 Fed. Reg. 63,129"
+  pending_cites:             # باید در متن برچسب داشته باشند
+    - {cite: "FR extension Nov. 9, 2026", reason: "شمارهٔ صفحه از منبع تجمیع‌گر", used_in: [1, 2, 8, 11, 13]}
+    - {cite: "31 C.F.R. pt. 560 section number", reason: "شمارهٔ بخش تأیید نشده", used_in: [1, 12]}
+    - {cite: "EO 13846/13902/13871/13599 FR pages", reason: "از حافظه نوشته شده", used_in: [12]}
+    - {cite: "Pub. L. 119-60 § 851", reason: "متن T1 گرفته نشده", used_in: [2, 9, 13]}
+
+claims_update:
+  - id: CLM-CN-ORDER834
+    action: tag_in_chapters
+    chapters: [1, 2, 8, 11]
+    tag_applied: true
+  - id: CLM-CN-ORDER835
+    action: tag_in_chapters
+    chapters: [1, 2, 8, 11]
+    tag_applied: false      # c8 و c11 هنوز برچسب ندارند — باید اضافه شود
+  - id: CLM-BIOSECURE
+    action: tag_in_chapters
+    chapters: [2]
+    tag_applied: true
+  - id: CLM-IRAN-EO-CITES
+    action: tag_in_chapters
+    chapters: [1, 12]
+    tag_applied: false      # c12 هنوز برچسب ندارد — باید اضافه شود
+
+hard_fail_status:
+  F1_c1_no_endnotes: resolved      # ۲۸ پانوشت افزوده شد
+  F2_c2_no_endnotes: resolved      # ۲۹ پانوشت افزوده شد
+  F3_c12_unverified_cites: open    # برچسب‌گذاری در c12 انجام نشده
+  F4_stack_untagged: partial       # c1 و c2 برچسب خوردند؛ c8 و c11 باقی است
+  F5_biosecure_overgrade: partial  # در data اصلاح شد؛ برچسب در c2 آمد، c9 و c13 باقی است
+
+remaining_tag_work:
+  - {file: c8.md,  claim: CLM-CN-ORDER834, where: "§8.3 لایهٔ دو"}
+  - {file: c8.md,  claim: CLM-CN-ORDER835, where: "§8.3 لایهٔ سه"}
+  - {file: c11.md, claim: CLM-CN-ORDER834, where: "§11.3"}
+  - {file: c11.md, claim: CLM-CN-ORDER835, where: "§11.3 و §11.6 بند ۷"}
+  - {file: c9.md,  claim: CLM-BIOSECURE,   where: "§9.7"}
+  - {file: c13.md, claim: CLM-BIOSECURE,   where: "§13.2 و §13.4"}
+  - {file: c12.md, claim: CLM-IRAN-EO-CITES, where: "§12.2 و پانوشت‌های ۱ و ۲"}

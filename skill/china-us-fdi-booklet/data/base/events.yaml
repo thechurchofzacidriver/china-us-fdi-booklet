@@ -1,0 +1,41 @@
+# واچ‌لیست. دو نوع تریگر: text (تغییر متن) و referent (تغییر مصداق بدون تغییر متن).
+events:
+  - date: "2026-12-01"
+    type: text
+    event_fa: "اجرای NDRC Order No. 49"
+    action: "flip CN-OUTBOUND-NDRC-NEW 🟡→🟢؛ بازتولید فصل ۵ و ۷؛ Order 11 منسوخ"
+    status: imminent
+    days_from_snapshot: 2
+  - date: "2026-12-07"
+    type: text
+    event_fa: "پایان مهلت نظردهی NPRM خزانه‌داری"
+    action: "پیوست اختیاری: تحلیل نظرات؛ رصد درخواست تغییر تعریف ونزوئلا و بیوتک"
+    status: upcoming
+    days_from_snapshot: 8
+  - date: "2027-03-13"
+    type: text
+    event_fa: "مهلت قانونی قاعدهٔ نهایی COINS (۴۵۰ روز از تصویب)"
+    action: "v2.0؛ بازنویسی فصل ۴ و ۹؛ flip افزوده‌های پیشنهادی به 🟢 در صورت تصویب"
+    status: statutory_deadline
+    days_from_snapshot: 104
+  - date: "2026-03-05"
+    type: referent
+    event_fa: "به‌رسمیت‌شناختن دلسی رودریگس به‌عنوان رئیس دولت ونزوئلا"
+    action: "ونزوئلا منصوص اما بی‌مصداق شد؛ بدون اصلاح متن قانون"
+    status: occurred
+    lesson: "رصد رویدادمحور لازم است، نه فقط متن‌محور"
+  - date: null
+    type: text
+    event_fa: "انتشار فهرست عمومی اشخاص خارجی پوشش‌داده‌شده (الزام قانونی، اجرا نشده)"
+    action: "در صورت انتشار، بازبینی محور ۱۱ (شفافیت) و بار تحقیق"
+    status: watch_indefinite
+  - date: null
+    type: text
+    event_fa: "تدابیر اختصاصی اشخاص حقیقی مقیم (مادهٔ ۳۳ فرمان ۸۳۷)"
+    action: "NDRC/MOFCOM باید تدوین کنند؛ فصل ۵ نیازمند به‌روزرسانی"
+    status: watch_indefinite
+  - date: null
+    type: text
+    event_fa: "آیین‌نامهٔ اجرایی بررسی امنیتی خروجی چین"
+    action: "تعیین آستانه‌ها و رویهٔ مادهٔ ۱۵؛ فصل ۵ و ۷"
+    status: watch_indefinite

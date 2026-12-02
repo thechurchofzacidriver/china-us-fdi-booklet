@@ -1,0 +1,80 @@
+events:
+- date: '2026-03-05'
+  type: referent
+  event_fa: به‌رسمیت‌شناختن دلسی رودریگس به‌عنوان رئیس دولت ونزوئلا
+  action: ونزوئلا منصوص اما بی‌مصداق شد؛ بدون اصلاح متن قانون
+  status: occurred
+  lesson: رصد رویدادمحور لازم است، نه فقط متن‌محور
+- date: '2026-12-01'
+  type: text
+  event_fa: اجرای NDRC Order No. 49
+  action: flip CN-OUTBOUND-NDRC-NEW 🟡→🟢؛ بازتولید فصل ۵ و ۷؛ Order 11 منسوخ
+  status: imminent
+  days_from_snapshot: 2
+- date: '2026-12-07'
+  type: text
+  event_fa: پایان مهلت نظردهی NPRM خزانه‌داری
+  action: 'پیوست اختیاری: تحلیل نظرات؛ رصد درخواست تغییر تعریف ونزوئلا و بیوتک'
+  status: upcoming
+  days_from_snapshot: 8
+- date: '2026-12-18'
+  type: text
+  event_fa: مهلت انتشار فهرست اولیهٔ شرکت‌های زیست‌فناوری مورد نگرانی توسط OMB (BIOSECURE)
+  action: فصل ۹ و ۱۳؛ ۱۹ روز پس از snapshot
+  status: imminent
+- date: '2026-12-18'
+  type: text
+  event_fa: 'گزارش رئیس‌جمهور: کدام اشخاص NS-CMIC شخص پوشش‌داده‌شده‌اند (§8511(f))'
+  action: هم‌روز با مهلت فهرست OMB؛ فصل ۴ و ۱۳
+  status: imminent
+- date: '2027-01-10'
+  type: operation
+  event_fa: بازگشت مقر قاعدهٔ ۵۰٪ وابسته‌ها در صورت عدم تمدید
+  action: flip operation suspended→active؛ بازتولید فصل ۸
+  status: scheduled
+- date: '2027-03-13'
+  type: text
+  event_fa: مهلت قانونی قاعدهٔ نهایی COINS (۴۵۰ روز از تصویب)
+  action: v2.0؛ بازنویسی فصل ۴ و ۹؛ flip افزوده‌های پیشنهادی به 🟢 در صورت تصویب
+  status: statutory_deadline
+  days_from_snapshot: 104
+- date: '2027-06-18'
+  type: text
+  event_fa: نخستین گزارش اجرایی خزانه‌داری به کنگره (§4583، ۱۸ ماه)
+  action: منبع آمار کمی — شکاف CFIUS-STATS را هم می‌تواند پر کند
+  status: scheduled
+- date: '2027-06-30'
+  type: operation
+  event_fa: نخستین مهلت گزارش سالانهٔ Order 49 art. 54
+  action: چرخهٔ فعال‌سازی مادهٔ ۵۴
+  status: scheduled
+- date: '2027-12-18'
+  type: text
+  event_fa: نخستین گزارش همگرایی فهرست‌ها (§8531، دو سال)
+  action: فصل ۸
+  status: scheduled
+- date: '2032-12-18'
+  type: text
+  event_fa: غروب هفت‌سالهٔ Title VIII DPA (در صورت تأیید T1)
+  action: سناریوی انقضا در فصل ۱۳
+  status: conditional
+- date: '2032-12-18'
+  type: text
+  event_fa: غروب کل Title LXXXV (§8505)
+  action: سناریوی انقضا در فصل ۱۳ — تأییدشده
+  status: confirmed
+- date: null
+  type: text
+  event_fa: انتشار فهرست عمومی اشخاص خارجی پوشش‌داده‌شده (الزام قانونی، اجرا نشده)
+  action: در صورت انتشار، بازبینی محور ۱۱ (شفافیت) و بار تحقیق
+  status: watch_indefinite
+- date: null
+  type: text
+  event_fa: تدابیر اختصاصی اشخاص حقیقی مقیم (مادهٔ ۳۳ فرمان ۸۳۷)
+  action: NDRC/MOFCOM باید تدوین کنند؛ فصل ۵ نیازمند به‌روزرسانی
+  status: watch_indefinite
+- date: null
+  type: text
+  event_fa: آیین‌نامهٔ اجرایی بررسی امنیتی خروجی چین
+  action: تعیین آستانه‌ها و رویهٔ مادهٔ ۱۵؛ فصل ۵ و ۷
+  status: watch_indefinite

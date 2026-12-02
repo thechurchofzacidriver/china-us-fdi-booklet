@@ -1,0 +1,337 @@
+thresholds:
+- id: CFIUS-SUBSTANTIAL-INTEREST
+  regime: US-INBOUND-CFIUS
+  metric: substantial_interest
+  values:
+    foreign_person_in_TID: 25
+    foreign_govt_in_foreign_person: 49
+  unit: percent_voting
+  pin_cite: 31 C.F.R. § 800.244
+  verify: false
+  claim_id: CLM-CFIUS-TID
+- id: CFIUS-DECLARATION-LEAD
+  regime: US-INBOUND-CFIUS
+  metric: mandatory_declaration_before_completion
+  value: 30
+  unit: days_before
+  pin_cite: 31 C.F.R. § 800.401(g)(2)
+  verify: false
+  claim_id: CLM-CFIUS-PROCESS
+- id: OISP-NOTIFY-WINDOW
+  regime: US-OUTBOUND-OISP
+  metric: notification_after_completion
+  value: 30
+  unit: days_after
+  verify: false
+  claim_id: CLM-OISP-850
+- id: OISP-LP-EXCEPTION
+  regime: US-OUTBOUND-OISP
+  metric: LP_committed_capital_exception
+  value: 2000000
+  unit: USD
+  alternative: specific binding contractual assurance
+  verify: false
+  claim_id: CLM-COINS-NPRM
+- id: OISP-DEMINIMIS
+  regime: US-OUTBOUND-COINS
+  metric: de_minimis_aggregate_12mo
+  value: 50000
+  unit: USD
+  scope: exception from NOTIFICATION requirement only
+  status: proposed
+  verify: false
+  claim_id: CLM-COINS-NPRM
+- id: COINS-CFP-FINANCIAL-TEST
+  regime: US-OUTBOUND-COINS
+  metric: covered_foreign_person_financial_attribution
+  value: 50
+  unit: percent
+  note: بیش از ۵۰٪ یکی از سنجه‌های کلیدی مالی منتسب به اشخاص پوشش‌داده‌شده
+  status: proposed
+  verify: false
+  claim_id: CLM-COINS-VENEZUELA
+- id: COINS-RULEMAKING-DEADLINE
+  regime: US-OUTBOUND-COINS
+  metric: implementing_regulation_deadline
+  value: 450
+  unit: days_from_enactment
+  computed_date: '2027-03-13'
+  verify: false
+  claim_id: CLM-COINS-450
+- id: CN-SC837-ART27-TIER1
+  regime: CN-OUTBOUND-SC837
+  metric: fine_failure_to_file_or_false_materials
+  values:
+    min: 1
+    max: 5
+  unit: per_mille_of_investment_amount
+  percent_equivalent:
+    min: 0.1
+    max: 0.5
+  base: investment_amount_投资额
+  pin_cite: Order 837 art. 27
+  verify: false
+  claim_id: CLM-CN-SC837-ART27
+- id: CN-SC837-ART27-TIER2
+  regime: CN-OUTBOUND-SC837
+  metric: fine_refusal_to_comply
+  values:
+    min: 5
+    max: 10
+  unit: per_mille_of_investment_amount
+  percent_equivalent:
+    min: 0.5
+    max: 1.0
+  base: investment_amount_投资额
+  trigger: استنکاف از اجرای دستور توقف/واگذاری یا اصلاح
+  pin_cite: Order 837 art. 27
+  verify: false
+  claim_id: CLM-CN-SC837-ART27
+- id: CN-SC837-ART27-PERSONAL
+  regime: CN-OUTBOUND-SC837
+  metric: fine_responsible_individuals
+  values:
+    prohibited_investment_refusal:
+    - 50000
+    - 100000
+    other_violations:
+    - 20000
+    - 50000
+  unit: CNY
+  pin_cite: Order 837 art. 27
+  verify: false
+  claim_id: CLM-CN-SC837-ART27
+- id: CN-SC837-ART27-BARS
+  regime: CN-OUTBOUND-SC837
+  metric: activity_and_filing_bars
+  values:
+    no_acceptance_of_applications_years: 3
+    activity_ban_years:
+    - 1
+    - 3
+  unit: years
+  pin_cite: Order 837 arts. 27, 28
+  verify: false
+  claim_id: CLM-CN-SC837-ART27
+- id: CN-ODI49-REINVEST-PREREPORT
+  regime: CN-OUTBOUND-NDRC-NEW
+  metric: reinvestment_report_lead_time
+  value: 10
+  unit: working_days_before
+  removed_threshold:
+    old_value: 300000000
+    old_unit: USD
+    note: آستانهٔ ۳۰۰ میلیون دلاری حذف شد
+  verify: true
+  claim_id: CLM-CN-ODI49-REPORTING
+- id: CN-ODI49-EARLY-REPORT
+  regime: CN-OUTBOUND-NDRC-NEW
+  metric: early_report_before_signing_or_commitment
+  value: 100000000
+  unit: USD
+  alternative_trigger: پروژه‌های مؤثر بر روابط خارجی، بدون آستانهٔ مبلغ
+  verify: true
+  claim_id: CLM-CN-ODI49-REPORTING
+- id: CN-ODI49-PROVINCIAL-FILING
+  regime: CN-OUTBOUND-NDRC-NEW
+  metric: provincial_DRC_filing_below
+  value: 300000000
+  unit: USD
+  scope: بنگاه‌های محلی، غیرحساس
+  verify: false
+  claim_id: CLM-CN-ODI49-REPORTING
+  note: 'اصلاح جهت: بنگاه محلی <۳۰۰ میلیون → DRC استانی؛ ≥۳۰۰ میلیون → NDRC ملی. حقیقی مقیم → DRC استانی،
+    بدون آستانهٔ مبلغ.'
+  pin_cite: Order 49 art. 13
+- id: CN-ODI49-CHANGE-TRIGGER
+  regime: CN-OUTBOUND-NDRC-NEW
+  metric: article36_monetary_change_trigger
+  values:
+    percent_of_filed_amount: 20
+    absolute: 100000000
+  logic: OR
+  unit: percent | USD
+  non_monetary_triggers:
+  - تغییر سرمایه‌گذار
+  - تغییر عمدهٔ مکان
+  - تغییر عمدهٔ محتوا/مقیاس
+  - سایر تعدیلات عمده
+  timing: تکمیل تشریفات تغییر، پیش از وقوع
+  verify: true
+  claim_id: CLM-CN-ODI49-ARTICLES
+- id: CN-ODI49-ANNUAL-REPORT
+  regime: CN-OUTBOUND-NDRC-NEW
+  metric: annual_information_report_deadline
+  value: 06-30
+  unit: month_day
+  as_of: پایان سال قبل
+  verify: true
+  claim_id: CLM-CN-ODI49-REPORTING
+- id: CN-ODI49-APPROVAL-DECISION
+  regime: CN-OUTBOUND-NDRC-NEW
+  metric: approval_decision
+  value: 20
+  unit: working_days
+  extension_max: 10
+  excludes: consulting_evaluation
+  pin_cite: Order 49 art. 25
+  verify: false
+- id: CN-ODI49-FILING-NOTICE
+  regime: CN-OUTBOUND-NDRC-NEW
+  metric: filing_notice
+  value: 7
+  unit: working_days
+  extension_max: 7
+  pin_cite: Order 49 art. 32
+  verify: false
+- id: CN-ODI49-EVALUATION
+  regime: CN-OUTBOUND-NDRC-NEW
+  metric: consulting_evaluation
+  value: 30
+  unit: working_days
+  extension_max: 60
+  pin_cite: Order 49 art. 23
+  verify: false
+- id: CN-ODI49-VALIDITY
+  regime: CN-OUTBOUND-NDRC-NEW
+  metric: approval_filing_validity
+  value: 2
+  unit: years
+  extension_request_lead: 30
+  pin_cite: Order 49 art. 37
+  verify: false
+- id: CN-ODI49-PORTFOLIO-TRIGGER
+  regime: CN-OUTBOUND-NDRC-NEW
+  metric: portfolio_exception_loss_trigger
+  value: 10
+  unit: percent_integer_multiple
+  alternative: acquisition_of_control
+  pin_cite: Order 49 art. 73
+  verify: false
+- id: CN-INBOUND-CONTROL
+  regime: CN-INBOUND-FIL
+  metric: actual_control_bright_line
+  value: 50
+  unit: percent_equity
+  note: به‌علاوهٔ دو آزمون کارکردی
+  pin_cite: Order 37 art. 4
+  verify: false
+- id: CN-INBOUND-SCREEN-DECISION
+  regime: CN-INBOUND-FIL
+  metric: decide_whether_review
+  value: 15
+  unit: working_days
+  pin_cite: Order 37 art. 7
+  verify: false
+- id: CN-INBOUND-GENERAL-REVIEW
+  regime: CN-INBOUND-FIL
+  metric: general_review
+  value: 30
+  unit: working_days
+  pin_cite: Order 37 art. 8
+  verify: false
+- id: CN-INBOUND-SPECIAL-REVIEW
+  regime: CN-INBOUND-FIL
+  metric: special_review
+  value: 60
+  unit: working_days
+  extendable: true
+  pin_cite: Order 37 art. 9
+  verify: false
+- id: CN-NEGLIST-ITEMS
+  regime: CN-INBOUND-FIL
+  metric: negative_list_items
+  value: 29
+  previous: 31
+  unit: items
+  version: 2024
+  effective: '2024-11-01'
+  verify: false
+- id: OISP-ENFORCEMENT-RATIO
+  regime: US-OUTBOUND-OISP
+  metric: first_penalty_to_investment_ratio
+  value: 216.3
+  unit: percent
+  raw:
+    penalty_USD: 200000
+    investment_USD: 92478
+  pin_cite: Treasury Press Release Oct. 7, 2026
+  verify: false
+- id: CN-REALESTATE-PROXIMITY
+  regime: US-INBOUND-CFIUS
+  metric: close_proximity
+  value: 1
+  unit: mile
+  pin_cite: 31 C.F.R. § 802.236
+  verify: false
+- id: CN-REALESTATE-EXTENDED
+  regime: US-INBOUND-CFIUS
+  metric: extended_range
+  value: 99
+  unit: mile
+  pin_cite: 31 C.F.R. pt. 802
+  verify: false
+- id: OISP-AI-PROHIBITED-COMPUTE
+  regime: US-OUTBOUND-OISP
+  metric: prohibited_AI_compute
+  values:
+    general: 1e25
+    biological_sequence: 1e24
+  unit: computational_operations
+  pin_cite: 31 C.F.R. § 850.224(j)–(k)
+  verify: false
+- id: OISP-AI-NOTIFIABLE-COMPUTE
+  regime: US-OUTBOUND-OISP
+  metric: notifiable_AI_compute
+  value: 1e23
+  unit: computational_operations
+  pin_cite: 31 C.F.R. § 850.217(d)(3)
+  verify: false
+- id: CN-DATA-ASSESSMENT-PI
+  regime: CN-CAC-16
+  metric: security_assessment_PI_threshold
+  value: 1000000
+  unit: persons_non_sensitive
+  cumulative_from: 01-01
+  pin_cite: CAC 16 art. 7
+  verify: false
+- id: CN-DATA-ASSESSMENT-SENSITIVE
+  regime: CN-CAC-16
+  metric: security_assessment_sensitive_threshold
+  value: 10000
+  unit: persons_sensitive
+  pin_cite: CAC 16 art. 7
+  verify: false
+- id: CN-DATA-SCC-LOWER
+  regime: CN-CAC-16
+  metric: standard_contract_lower_bound
+  value: 100000
+  unit: persons_non_sensitive
+  pin_cite: CAC 16 art. 8
+  verify: false
+- id: CN-DATA-EXEMPT
+  regime: CN-CAC-16
+  metric: full_exemption_below
+  value: 100000
+  unit: persons_non_sensitive
+  excludes: sensitive_PI_and_important_data
+  pin_cite: CAC 16 art. 5(4)
+  verify: false
+- id: CN-DATA-ASSESSMENT-VALIDITY
+  regime: CN-CAC-16
+  metric: assessment_validity
+  value: 3
+  unit: years
+  extendable_by: 3
+  extension_lead_working_days: 60
+  pin_cite: CAC 16 art. 9
+  verify: false
+- id: EAR-AFFILIATES-OWNERSHIP
+  regime: US-EAR-AFFILIATES
+  metric: ownership_trigger
+  value: 50
+  unit: percent
+  aggregation: individual or aggregate, direct or indirect
+  operation: suspended
+  pin_cite: 15 CFR pt. 744
+  verify: false

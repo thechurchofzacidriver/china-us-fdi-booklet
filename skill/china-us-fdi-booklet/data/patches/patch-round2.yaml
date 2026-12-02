@@ -1,0 +1,128 @@
+# وصلهٔ P0 دور دوم — merge در فایل‌های متناظر. action مشخص است.
+errata_add:
+  - id: ERR-07
+    was: "مسیر بازار سرمایه در چین بسته است در برابر آمریکا باز (فصل ۷، عدم‌تقارن ۲)"
+    now: "Order 49 art. 73: معافیت کانال‌محور (QDII/港股通/跨境理财通) با استثنای کنترل یا مضرب صحیح ۱۰٪"
+    severity: material
+    affected: ["chapters/c7.md §7.7"]
+    fix: "chapters/c7-patch.md"
+  - id: ERR-08
+    was: "شکاف greenfield به‌عنوان عدم‌تقارن دوطرفه"
+    now: "Order 49 art. 2(5) و Order 37 art. 2(1) هر دو greenfield را پوشش می‌دهند؛ شکاف فقط در CFIUS است"
+    severity: enhancement
+    affected: ["chapters/c7.md §7.7"]
+    fix: "chapters/c7-patch.md"
+
+claims_update:
+  - id: CLM-CN-ODI49-ARTICLES
+    action: replace
+    tier: T1
+    confidence: high
+    verification: verified
+    verified_on: "2026-11-29"
+    pin_cite: "Order 49 arts. 36, 71"
+    source_url: "https://zfxxgk.ndrc.gov.cn/web/iteminfo.jsp?id=20667"
+    blocking: false
+    provisional_in: []
+  - id: CLM-CN-ODI49-REPORTING
+    action: replace
+    tier: T1
+    confidence: high
+    verification: verified
+    verified_on: "2026-11-29"
+    pin_cite: "Order 49 arts. 14, 41, 42, 53, 54"
+    source_url: "https://zfxxgk.ndrc.gov.cn/web/iteminfo.jsp?id=20667"
+    blocking: false
+    provisional_in: []
+  - id: CLM-CN-ODI49-FULL
+    action: add
+    claim_fa: "Order 49: ۷۶ ماده، ۶ فصل؛ تصویب ۲۰۲۶-۱۰-۱۵، امضا ۲۰۲۶-۱۰-۱۶، انتشار ۲۰۲۶-۱۰-۲۲، اجرا ۲۰۲۶-۱۲-۰۱؛ نسخ Order 11."
+    tier: T1
+    confidence: high
+    verification: verified
+    verified_on: "2026-11-29"
+    pin_cite: "NDRC Order No. 49 (2026), arts. 1, 76"
+    source_url: "https://www.ndrc.gov.cn/xxgk/zcfb/fzggwl/202610/t20261022_1408298.html"
+    chapters: [5, 7]
+  - id: CLM-CN-ODI49-ART73
+    action: add
+    claim_fa: "معافیت سبد کانال‌محور: QDII/港股通/跨境理财通 از核准/备案/报告 مستثنا، مگر تحصیل کنترل یا رسیدن سهام/حق رأی به مضرب صحیح ۱۰٪ یا موارد معین NDRC."
+    tier: T1
+    confidence: high
+    verification: verified
+    verified_on: "2026-11-29"
+    pin_cite: "Order 49 art. 73"
+    source_url: "https://zfxxgk.ndrc.gov.cn/web/iteminfo.jsp?id=20667"
+    chapters: [5, 7]
+  - id: CLM-CN-ODI49-ART35
+    action: add
+    claim_fa: "قفل سه‌گانه: بدون核准文件/备案通知书 معتبر، ارز و گمرک تشریفات نمی‌کنند و بنگاه مالی تسویه/تأمین مالی/ضمانت نمی‌دهد."
+    tier: T1
+    confidence: high
+    verification: verified
+    verified_on: "2026-11-29"
+    pin_cite: "Order 49 arts. 35, 66"
+    source_url: "https://zfxxgk.ndrc.gov.cn/web/iteminfo.jsp?id=20667"
+    chapters: [5, 7]
+  - id: CLM-CN-ORDER37
+    action: replace
+    tier: T1
+    confidence: high
+    verification: verified
+    verified_on: "2026-11-29"
+    pin_cite: "Order 37 arts. 2, 4, 7–9, 12, 16–19, 22"
+    source_url: "https://www.mofcom.gov.cn/dl/file/20211203230801.pdf"
+    blocking: false
+    chapters: [6, 7]
+  - id: CLM-CN-NEGLIST
+    action: add
+    claim_fa: "فهرست منفی نسخهٔ ۲۰۲۴ (Order 23)، اجرا ۲۰۲۴-۱۱-۰۱؛ ۳۱→۲۹ قلم؛ محدودیت تولید کاملاً حذف؛ کانون مانع به مرحلهٔ مجوز فعالیت جابه‌جا شد."
+    tier: T1
+    confidence: high
+    verification: verified
+    verified_on: "2026-11-29"
+    pin_cite: "NDRC & MOFCOM Order No. 23 (2024)"
+    source_url: "https://www.ndrc.gov.cn/xxgk/zcfb/fzggwl/202409/P020240907514493057643.pdf"
+    chapters: [6]
+  - id: CLM-CN-FIL
+    action: replace
+    tier: T1
+    confidence: high
+    verification: verified
+    verified_on: "2026-11-29"
+    pin_cite: "FIL art. 4"
+    source_url: "https://npcobserver.com/wp-content/uploads/2023-09-2019-Foreign-Investment-Law_Gazette.pdf"
+    blocking: false
+    chapters: [6, 7]
+  - id: CLM-CN-ORDER37-ART22-GAP
+    action: add
+    claim_fa: "بررسی امنیتی خرید سهام بورسی به تدابیر CSRC + دفتر مکانیزم واگذار شده؛ وضعیت صدور نامعلوم."
+    tier: T1
+    confidence: medium
+    verification: pending
+    verify_action: "check whether CSRC has issued implementing measures under Order 37 art. 22"
+    blocking: false
+    chapters: [6, 13]
+  - id: CLM-CN-DATA
+    action: keep
+    verification: pending
+    blocking: true
+    note: "DSL/PIPL هنوز T1 نشده؛ فصل ۸ را مسدود می‌کند"
+
+thresholds_add:
+  - {id: CN-ODI49-APPROVAL-DECISION, regime: CN-OUTBOUND-NDRC-NEW, metric: approval_decision, value: 20, unit: working_days, extension_max: 10, excludes: consulting_evaluation, pin_cite: "Order 49 art. 25", verify: false}
+  - {id: CN-ODI49-FILING-NOTICE, regime: CN-OUTBOUND-NDRC-NEW, metric: filing_notice, value: 7, unit: working_days, extension_max: 7, pin_cite: "Order 49 art. 32", verify: false}
+  - {id: CN-ODI49-EVALUATION, regime: CN-OUTBOUND-NDRC-NEW, metric: consulting_evaluation, value: 30, unit: working_days, extension_max: 60, pin_cite: "Order 49 art. 23", verify: false}
+  - {id: CN-ODI49-VALIDITY, regime: CN-OUTBOUND-NDRC-NEW, metric: approval_filing_validity, value: 2, unit: years, extension_request_lead: 30, pin_cite: "Order 49 art. 37", verify: false}
+  - {id: CN-ODI49-PORTFOLIO-TRIGGER, regime: CN-OUTBOUND-NDRC-NEW, metric: portfolio_exception_loss_trigger, value: 10, unit: percent_integer_multiple, alternative: acquisition_of_control, pin_cite: "Order 49 art. 73", verify: false}
+  - {id: CN-INBOUND-CONTROL, regime: CN-INBOUND-FIL, metric: actual_control_bright_line, value: 50, unit: percent_equity, note: "به‌علاوهٔ دو آزمون کارکردی", pin_cite: "Order 37 art. 4", verify: false}
+  - {id: CN-INBOUND-SCREEN-DECISION, regime: CN-INBOUND-FIL, metric: decide_whether_review, value: 15, unit: working_days, pin_cite: "Order 37 art. 7", verify: false}
+  - {id: CN-INBOUND-GENERAL-REVIEW, regime: CN-INBOUND-FIL, metric: general_review, value: 30, unit: working_days, pin_cite: "Order 37 art. 8", verify: false}
+  - {id: CN-INBOUND-SPECIAL-REVIEW, regime: CN-INBOUND-FIL, metric: special_review, value: 60, unit: working_days, extendable: true, pin_cite: "Order 37 art. 9", verify: false}
+  - {id: CN-NEGLIST-ITEMS, regime: CN-INBOUND-FIL, metric: negative_list_items, value: 29, previous: 31, unit: items, version: 2024, effective: "2024-11-01", verify: false}
+
+thresholds_replace:
+  - id: CN-ODI49-PROVINCIAL-FILING
+    note: "اصلاح جهت: بنگاه محلی <۳۰۰ میلیون → DRC استانی؛ ≥۳۰۰ میلیون → NDRC ملی. حقیقی مقیم → DRC استانی، بدون آستانهٔ مبلغ."
+    pin_cite: "Order 49 art. 13"
+    verify: false

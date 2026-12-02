@@ -1,0 +1,129 @@
+errata_add:
+  - id: ERR-17
+    was: "COINS خزانه‌داری را مکلف به ایجاد فهرست عمومی کرد؛ NPRM نساخت → شکاف قانون–آیین‌نامه"
+    now: "50 U.S.C. § 4585(a) فعل «may» دارد — اختیاری است. نساختن، اعمال اختیار قانونی است نه قصور. بند ۳ از هفت خطای طراحی فصل ۱۱ باطل شد."
+    severity: material
+    affected: [c7.md, c11.md, regimes.yaml, claims.yaml]
+    fix: [chapters/c7-patch3.md, chapters/c11-patch.md]
+  - id: ERR-18
+    was: "آمریکا نظارت را نهادینه کرده، چین خوداظهاری را تشویق می‌کند (تفاوت نوعی)"
+    now: "هر دو هر دو را دارند؛ در آمریکا §4581(e)(3) و §4582(b)(5) هر دو الزام قانونی‌اند. تفاوت در کالیبراسیون جریمه است."
+    severity: material
+    affected: [c7.md, c11.md]
+  - id: ERR-19
+    was: "غروب هفت‌ساله فقط احکام Title VIII را می‌گیرد"
+    now: "§8505: کل Title LXXXV و همهٔ اصلاحات آن — شامل Subtitle‌های A تا D"
+    severity: scope
+    affected: [c4.md, c13.md]
+  - id: ERR-20
+    was: "Subtitle B با اثر فوری، خوداجرا"
+    now: "§8511(a) اختیاری («may») و مشروط به احراز شخص؛ کشور مورد نگرانی فقط چین؛ شرط تجمعی فعالیت بخشی دفاعی/نظارتی"
+    severity: material
+    affected: [c4.md]
+  - id: ERR-21
+    was: "پنج حوزهٔ فناوری، نیمه‌هادی بدون قید"
+    now: "§4589(10)(A)(i) برای ممنوع: «Advanced semiconductor»؛ §4589(7)(A)(i) برای قابل اعلام: بدون advanced"
+    severity: precision
+    affected: [c4.md, c9.md]
+
+claims_update:
+  - id: CLM-COINS-SUBTITLE-B
+    action: replace
+    tier: T1
+    confidence: high
+    verification: verified
+    verified_on: "2026-11-29"
+    pin_cite: "Pub. L. 119-60 div. H tit. LXXXV §§ 8511–8513, 139 Stat. 1920 (note to 50 U.S.C. § 4581)"
+    source_url: "https://uscode.house.gov/us/usc/t50/s4581/"
+    blocking: false
+    tags_removable_in: [c4.md]
+  - id: CLM-COINS-SUNSET
+    action: replace
+    tier: T1
+    confidence: high
+    verification: verified
+    verified_on: "2026-11-29"
+    pin_cite: "Pub. L. 119-60 § 8505"
+    computed_date: "2032-12-18"
+    scope: "کل Title LXXXV + همهٔ اصلاحات"
+    blocking: false
+  - id: CLM-COINS-LIST-GAP
+    action: withdraw
+    reason: "§4585(a) اختیاری است؛ شکافی وجود ندارد"
+    replaced_by: CLM-COINS-LIST-DISCRETION
+  - id: CLM-COINS-LIST-DISCRETION
+    action: add
+    claim_fa: "§4585(a) ایجاد پایگاه عمومی را اختیاری کرده؛ بند (d) غیرحصری بودن را تصریح می‌کند؛ بار تحقیق قانوناً بر دوش سرمایه‌گذار است."
+    tier: T1
+    confidence: high
+    verification: verified
+    verified_on: "2026-11-29"
+    pin_cite: "50 U.S.C. § 4585(a), (d)"
+    chapters: [4, 7, 11]
+  - id: CLM-COINS-PROCEDURAL-SAFEGUARDS
+    action: add
+    claim_fa: "بار اثبات بر دوش وزیر (§4581(e)(5), §4582(b)(3))؛ الزام لحاظ خودافشایی و مقررکردن شکل نامه (§4581(e)(3))؛ الزام کم‌بارترین گزینه (§4581(e)(4))؛ الزام فرایند شناسایی معاملات اعلام‌نشده (§4582(b)(5))."
+    tier: T1
+    confidence: high
+    verification: verified
+    verified_on: "2026-11-29"
+    pin_cite: "50 U.S.C. §§ 4581(e)(3)–(5), 4582(b)(3), (5)"
+    chapters: [4, 7, 11]
+  - id: CLM-COINS-SUBTITLE-D
+    action: add
+    claim_fa: "§8531: گزارش دوسالانه (۲ سال سپس ۶ سال) دربارهٔ ورود اشخاص فهرست‌های MEU/1260H/Entity List/FCC Covered List/UFLPA به NS-CMIC؛ الزام اشتراک اطلاعات بین‌دستگاهی."
+    tier: T1
+    confidence: high
+    verification: verified
+    verified_on: "2026-11-29"
+    pin_cite: "Pub. L. 119-60 § 8531(a)(1)–(2)"
+    chapters: [4, 8]
+  - id: CLM-COINS-GREENFIELD-STATUTORY
+    action: add
+    claim_fa: "greenfield در متن قانون آمده: §4589(4)(A)(v) تحصیل/اجاره/توسعهٔ عملیات، زمین، ملک یا دارایی در کشور مورد نگرانی که به تأسیس شخص پوشش‌داده‌شده یا فعالیت فناوری ممنوع/قابل اعلام بیانجامد."
+    tier: T1
+    confidence: high
+    verification: verified
+    verified_on: "2026-11-29"
+    pin_cite: "50 U.S.C. § 4589(4)(A)(v)"
+    note: "تعریف قانونی قطعی است؛ الزام عملیاتی منتظر آیین‌نامه (§4581(a) «in accordance with regulations»)"
+    chapters: [4, 7, 9, 10]
+  - id: CLM-COINS-LP-AGGREGATION
+    action: add
+    claim_fa: "سقف de minimis سرمایه‌گذار LP باید در مجموع همهٔ ابزارهای سرمایه‌گذاری و هم‌سرمایه‌گذاری صندوق سنجیده شود."
+    tier: T1
+    confidence: high
+    verification: verified
+    verified_on: "2026-11-29"
+    pin_cite: "50 U.S.C. § 4589(4)(B)(iii)(III)(aa)"
+    chapters: [4, 11]
+
+regimes_update:
+  - id: US-OUTBOUND-COINS
+    action: replace_fields
+    statute_rule_gaps: []          # ERR-17: شکاف نبود
+    sunset: {date: "2032-12-18", scope: "کل Title LXXXV و همهٔ اصلاحات", pin_cite: "§8505"}
+    subtitles: {A: "عمومی + غروب", B: "تحریم شرکت‌های نظامی چینی (فقط چین)", C: "برنامهٔ خروجی (50 USC 4581–4589)", D: "همگرایی فهرست‌ها"}
+    procedural_safeguards: [burden_on_secretary, self_disclosure_mandated, least_burdensome, non_notified_detection]
+    greenfield_covered: true
+    greenfield_basis: statutory
+    verified_on: "2026-11-29"
+
+events_add:
+  - {date: "2026-12-18", type: text, event_fa: "گزارش رئیس‌جمهور: کدام اشخاص NS-CMIC شخص پوشش‌داده‌شده‌اند (§8511(f))", action: "هم‌روز با مهلت فهرست OMB؛ فصل ۴ و ۱۳", status: imminent}
+  - {date: "2027-06-18", type: text, event_fa: "نخستین گزارش اجرایی خزانه‌داری به کنگره (§4583، ۱۸ ماه)", action: "منبع آمار کمی — شکاف CFIUS-STATS را هم می‌تواند پر کند", status: scheduled}
+  - {date: "2027-12-18", type: text, event_fa: "نخستین گزارش همگرایی فهرست‌ها (§8531، دو سال)", action: "فصل ۸", status: scheduled}
+  - {date: "2032-12-18", type: text, event_fa: "غروب کل Title LXXXV (§8505)", action: "سناریوی انقضا در فصل ۱۳ — تأییدشده", status: confirmed}
+
+blocking_status:
+  all_resolved: true
+  blocking_open: []
+  note: "این بار واقعاً صفر است — Subtitle B و غروب هر دو با متن T1 تأیید شدند. ادعای قبلی all_resolved در round5 نادرست بود؛ این یکی پشتوانه دارد."
+
+pending_nonblocking:
+  - CLM-CN-ORDER834       # T3
+  - CLM-CN-ORDER835       # T3
+  - CLM-BIOSECURE-TEXT    # متن مادهٔ ۸۵۱ و مهلت OMB
+  - CLM-CFIUS-STATS       # تا گزارش §4583 در ژوئن ۲۰۲۷
+  - CLM-IRAN-EO13871      # از استدلال اصلی حذف شد
+  - CLM-CN-ORDER37-ART22-GAP

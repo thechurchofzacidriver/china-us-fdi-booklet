@@ -1,0 +1,147 @@
+errata:
+- id: ERR-01
+  was: جریمه تا ۱٪ ارزش معامله، منسوب به تدابیر NDRC
+  now: 'فرمان ۸۳۷ مادهٔ ۲۷: پلکان ۱‰–۵‰ و ۵‰–۱۰‰ از مبلغ سرمایه‌گذاری (投资额)؛ سقف ۱٪ فقط در صورت استنکاف'
+  severity: material
+  corrected_claim: CLM-CN-SC837-ART27
+- id: ERR-02
+  was: 'چهار کشور افزوده‌شده: کوبا، ایران، کرهٔ شمالی، روسیه'
+  now: پنج کشور در متن قانون؛ ونزوئلا (رژیم مادورو) نیز منصوص است اما فعلاً بی‌مصداق
+  severity: material
+  corrected_claim: CLM-COINS-VENEZUELA
+- id: ERR-03
+  was: بیوتک به‌عنوان بخش افزوده‌شده در کنار سایر بخش‌های قانونی
+  now: قانون پنج حوزه را نام می‌برد؛ بیوتک افزودهٔ اختیار وزیر است، نه حکم قانون
+  severity: material
+  corrected_claim: CLM-COINS-SECTORS-5
+- id: ERR-04
+  was: گسترش محدودیت AI به «ابرهوش» به‌عنوان یک انبساط ماهوی
+  now: بخش عمده جانشینی واژگانی mandat‌شده توسط EO 14434؛ انبساط ماهوی جداست (ممنوعیت هر SI + حذف لایهٔ
+    اعلام)
+  severity: material
+  corrected_claim: CLM-SI-RENAME
+- id: ERR-05
+  was: قاعدهٔ نهایی OISP «منتشر ۲۸ اکتبر ۲۰۲۴»
+  now: صادرشده ۲۸ اکتبر ۲۰۲۴؛ منتشرشده در Federal Register در ۱۵ نوامبر ۲۰۲۴ (89 FR 90398)
+  severity: citation
+  corrected_claim: CLM-OISP-850
+- id: ERR-06
+  was: فرمان ۸۳۷ وضعیت adopted_pending
+  now: لازم‌الاجرا از ۱ ژوئیه ۲۰۲۶ → in_force
+  severity: status
+  corrected_claim: CLM-CN-SC837
+- id: ERR-07
+  was: مسیر بازار سرمایه در چین بسته است در برابر آمریکا باز (فصل ۷، عدم‌تقارن ۲)
+  now: 'Order 49 art. 73: معافیت کانال‌محور (QDII/港股通/跨境理财通) با استثنای کنترل یا مضرب صحیح ۱۰٪'
+  severity: material
+  affected:
+  - chapters/c7.md §7.7
+  fix: chapters/c7-patch.md
+- id: ERR-08
+  was: شکاف greenfield به‌عنوان عدم‌تقارن دوطرفه
+  now: Order 49 art. 2(5) و Order 37 art. 2(1) هر دو greenfield را پوشش می‌دهند؛ شکاف فقط در CFIUS است
+  severity: enhancement
+  affected:
+  - chapters/c7.md §7.7
+  fix: chapters/c7-patch.md
+- id: ERR-09
+  was: نرخ بالای توافق‌نامهٔ تسکین به‌عنوان وضعیت جاری CFIUS
+  now: بند 2(g) یادداشت ۲۰۲۵-۰۲-۲۱ دستور توقف تسکین بازپایان برای کشورهای متخاصم را می‌دهد؛ نرخ بالا رویهٔ
+    تاریخی است نه جهت سیاست
+  severity: material
+  affected:
+  - references/01-us-inbound.md
+  - chapters/c3.md
+- id: ERR-10
+  was: برنامهٔ «سرمایه‌گذار شناخته‌شده» (KIP) به‌عنوان مندرج در یادداشت
+  now: متن یادداشت فرایند fast-track را مقرر می‌کند (بند 2(c))؛ نام KIP در متن نیست
+  severity: citation
+  affected:
+  - references/00-snapshot.md
+  - references/01-us-inbound.md
+- id: ERR-11
+  was: شدت ضمانت اجرا بدون دادهٔ اجرایی مقایسه شده بود
+  now: 'پروندهٔ Amidi: جریمه ۲۱۶٫۳٪ مبلغ سرمایه‌گذاری برای تخلف اعلامی؛ سقف چین ۱٪ و تخلف اعلامی بدون
+    جریمهٔ نقدی'
+  severity: enhancement
+  affected:
+  - chapters/c7.md §7.5
+  fix: chapters/c7-patch2.md
+- id: ERR-12
+  was: قاعدهٔ ۵۰٪ وابسته‌ها (سپتامبر ۲۰۲۵) به‌عنوان کنترل فعال 🟢
+  now: معلق از ۲۰۲۵-۱۱-۱۰؛ تمدید تا ۲۰۲۷-۰۱-۱۰ با قاعدهٔ نهایی ۲۰۲۶-۱۱-۰۵ (انتشار ۲۰۲۶-۱۱-۰۹). معلق، نه
+    نسخ‌شده.
+  severity: material
+  affected:
+  - references/05-adjacent.md
+- id: ERR-13
+  was: تلافی چین فقط مواد ۲۳–۲۵ فرمان ۸۳۷
+  now: 'پشتهٔ چهارلایه: فرمان ۸۰۳ (۲۰۲۵-۰۳-۲۳) + ۸۳۴ (۲۰۲۶-۰۳-۳۱) + ۸۳۵ (۲۰۲۶-۰۴-۱۳) + ۸۳۷؛ شامل حق دعوای
+    خصوصی و禁执令'
+  severity: enhancement
+  affected:
+  - references/05-adjacent.md
+  - chapters/c8.md
+- id: ERR-14
+  was: 31 C.F.R. § 560.210(a) به‌عنوان ممنوعیت سرمایه‌گذاری جدید
+  now: § 560.210 = Exempt transactions. بخش درست § 560.207 (Prohibited investment) است؛ متن آن مقید به
+    «except as otherwise authorized» و لنگر آن مالکیت/کنترل دولت ایران است.
+  severity: material
+  affected:
+  - c12.md
+  - c1.md
+  fix: chapters/c12-patch.md
+- id: ERR-15
+  was: E.O. 13902 → 85 Fed. Reg. 2,023
+  now: 85 Fed. Reg. 2,003 (از یادداشت Authority در eCFR pt. 560)
+  severity: citation
+  affected:
+  - c12.md
+- id: ERR-16
+  was: c13-6 → Order 49 arts. 33, 54
+  now: Order 49 art. 54 فقط؛ تدابیر حقیقی در Order 837 art. 33
+  severity: citation
+  affected:
+  - c13.md
+- id: ERR-17
+  was: COINS خزانه‌داری را مکلف به ایجاد فهرست عمومی کرد؛ NPRM نساخت → شکاف قانون–آیین‌نامه
+  now: 50 U.S.C. § 4585(a) فعل «may» دارد — اختیاری است. نساختن، اعمال اختیار قانونی است نه قصور. بند
+    ۳ از هفت خطای طراحی فصل ۱۱ باطل شد.
+  severity: material
+  affected:
+  - c7.md
+  - c11.md
+  - regimes.yaml
+  - claims.yaml
+  fix:
+  - chapters/c7-patch3.md
+  - chapters/c11-patch.md
+- id: ERR-18
+  was: آمریکا نظارت را نهادینه کرده، چین خوداظهاری را تشویق می‌کند (تفاوت نوعی)
+  now: هر دو هر دو را دارند؛ در آمریکا §4581(e)(3) و §4582(b)(5) هر دو الزام قانونی‌اند. تفاوت در کالیبراسیون
+    جریمه است.
+  severity: material
+  affected:
+  - c7.md
+  - c11.md
+- id: ERR-19
+  was: غروب هفت‌ساله فقط احکام Title VIII را می‌گیرد
+  now: '§8505: کل Title LXXXV و همهٔ اصلاحات آن — شامل Subtitle‌های A تا D'
+  severity: scope
+  affected:
+  - c4.md
+  - c13.md
+- id: ERR-20
+  was: Subtitle B با اثر فوری، خوداجرا
+  now: §8511(a) اختیاری («may») و مشروط به احراز شخص؛ کشور مورد نگرانی فقط چین؛ شرط تجمعی فعالیت بخشی
+    دفاعی/نظارتی
+  severity: material
+  affected:
+  - c4.md
+- id: ERR-21
+  was: پنج حوزهٔ فناوری، نیمه‌هادی بدون قید
+  now: '§4589(10)(A)(i) برای ممنوع: «Advanced semiconductor»؛ §4589(7)(A)(i) برای قابل اعلام: بدون advanced'
+  severity: precision
+  affected:
+  - c4.md
+  - c9.md

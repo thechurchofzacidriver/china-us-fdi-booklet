@@ -1,0 +1,57 @@
+# وصلهٔ نهایی — همهٔ blocking ها رفع شده
+claims_final_update:
+  - id: CLM-IRAN-DELTA
+    action: replace
+    claim_fa: "افزودن ایران به COINS اثر عملی حاشیه‌ای دارد چون ایران از پیش تحت تحریم جامع سرمایه‌گذاری است (31 CFR § 560.210، E.O. 13846، E.O. 13902، E.O. 13871، E.O. 13599)؛ اما مبنای حقوقی را از اقتدار اجرایی به قانون دائمی منتقل می‌کند."
+    tier: T2
+    confidence: high
+    verification: verified
+    verified_on: "2026-11-29"
+    pin_cite: "31 C.F.R. § 560.210; Exec. Order Nos. 13,846, 13,902, 13,871, 13,599; COINS Act definition of country of concern"
+    source_urls:
+      - "https://www.ecfr.gov/current/title-31/subtitle-B/chapter-V/part-560"
+      - "https://ofac.treasury.gov/sanctions-programs-and-country-information/iran-sanctions"
+    blocking: false
+    chapters: [12]
+  - id: CLM-CN-ORDER834
+    action: replace
+    tier: T3
+    confidence: medium
+    verification: pending
+    note: "متن رسمی چینی fetch نشد؛ با تحلیل MoFo آمده"
+  - id: CLM-CN-ORDER835
+    action: replace
+    tier: T3
+    confidence: medium
+    verification: pending
+    note: "متن رسمی چینی fetch نشد؛ با تحلیل MoFo آمده"
+  - id: CLM-BIOSECURE
+    action: replace
+    tier: T1
+    confidence: high
+    verification: verified
+    verified_on: "2026-11-29"
+    pin_cite: "Pub. L. No. 119-60, § 851"
+    source_url: "https://www.congress.gov/119/plaws/publ60/PLAW-119publ60.pdf"
+    chapters: [9, 13]
+  - id: CLM-COINS-SUNSET
+    action: keep
+    verification: pending
+    blocking: false
+    note: "ادعای T3؛ در فصل ۱۳ به‌عنوان شکاف آشکار اعلام شد"
+
+blocking_status:
+  all_resolved: true
+  remaining_pending:
+    - CLM-COINS-SUBTITLE-B  # در فصل ۴ با برچسب نیازمند تأیید آمده
+    - CLM-COINS-SUNSET      # در فصل ۱۳ به‌عنوان شکاف آشکار اعلام شد
+    - CLM-CN-ORDER834       # T3
+    - CLM-CN-ORDER835       # T3
+    - CLM-CFIUS-STATS       # عمداً بدون عدد آمده
+
+booklet_status:
+  ready_to_assemble: true
+  chapters: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+  total_words_approx: 29400
+  outline_deviation:
+    - {chapter: 8, planned: 1400, actual: 2200, reason: "پشتهٔ تلافی چهارلایه و پروندهٔ قاعدهٔ وابسته‌ها نیاز به بودجهٔ بیشتر داشت"}

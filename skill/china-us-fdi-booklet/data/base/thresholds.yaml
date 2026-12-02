@@ -1,0 +1,142 @@
+# تنها منبع حقیقت اعداد. مدل هرگز عدد را از حفظ بازنویسی نمی‌کند.
+thresholds:
+  - id: CFIUS-SUBSTANTIAL-INTEREST
+    regime: US-INBOUND-CFIUS
+    metric: substantial_interest
+    values: {foreign_person_in_TID: 25, foreign_govt_in_foreign_person: 49}
+    unit: percent_voting
+    pin_cite: "31 C.F.R. § 800.244"
+    verify: false
+    claim_id: CLM-CFIUS-TID
+  - id: CFIUS-DECLARATION-LEAD
+    regime: US-INBOUND-CFIUS
+    metric: mandatory_declaration_before_completion
+    value: 30
+    unit: days_before
+    pin_cite: "31 C.F.R. § 800.401(g)(2)"
+    verify: false
+    claim_id: CLM-CFIUS-PROCESS
+  - id: OISP-NOTIFY-WINDOW
+    regime: US-OUTBOUND-OISP
+    metric: notification_after_completion
+    value: 30
+    unit: days_after
+    verify: false
+    claim_id: CLM-OISP-850
+  - id: OISP-LP-EXCEPTION
+    regime: US-OUTBOUND-OISP
+    metric: LP_committed_capital_exception
+    value: 2000000
+    unit: USD
+    alternative: "specific binding contractual assurance"
+    verify: false
+    claim_id: CLM-COINS-NPRM
+  - id: OISP-DEMINIMIS
+    regime: US-OUTBOUND-COINS
+    metric: de_minimis_aggregate_12mo
+    value: 50000
+    unit: USD
+    scope: "exception from NOTIFICATION requirement only"
+    status: proposed
+    verify: false
+    claim_id: CLM-COINS-NPRM
+  - id: COINS-CFP-FINANCIAL-TEST
+    regime: US-OUTBOUND-COINS
+    metric: covered_foreign_person_financial_attribution
+    value: 50
+    unit: percent
+    note: "بیش از ۵۰٪ یکی از سنجه‌های کلیدی مالی منتسب به اشخاص پوشش‌داده‌شده"
+    status: proposed
+    verify: false
+    claim_id: CLM-COINS-VENEZUELA
+  - id: COINS-RULEMAKING-DEADLINE
+    regime: US-OUTBOUND-COINS
+    metric: implementing_regulation_deadline
+    value: 450
+    unit: days_from_enactment
+    computed_date: "2027-03-13"
+    verify: false
+    claim_id: CLM-COINS-450
+
+  # ── چین: جریمه (جایگزین CN-NDRC-PENALTY که غلط بود) ──
+  - id: CN-SC837-ART27-TIER1
+    regime: CN-OUTBOUND-SC837
+    metric: fine_failure_to_file_or_false_materials
+    values: {min: 1, max: 5}
+    unit: per_mille_of_investment_amount
+    percent_equivalent: {min: 0.1, max: 0.5}
+    base: investment_amount_投资额
+    pin_cite: "Order 837 art. 27"
+    verify: false
+    claim_id: CLM-CN-SC837-ART27
+  - id: CN-SC837-ART27-TIER2
+    regime: CN-OUTBOUND-SC837
+    metric: fine_refusal_to_comply
+    values: {min: 5, max: 10}
+    unit: per_mille_of_investment_amount
+    percent_equivalent: {min: 0.5, max: 1.0}
+    base: investment_amount_投资额
+    trigger: "استنکاف از اجرای دستور توقف/واگذاری یا اصلاح"
+    pin_cite: "Order 837 art. 27"
+    verify: false
+    claim_id: CLM-CN-SC837-ART27
+  - id: CN-SC837-ART27-PERSONAL
+    regime: CN-OUTBOUND-SC837
+    metric: fine_responsible_individuals
+    values: {prohibited_investment_refusal: [50000, 100000], other_violations: [20000, 50000]}
+    unit: CNY
+    pin_cite: "Order 837 art. 27"
+    verify: false
+    claim_id: CLM-CN-SC837-ART27
+  - id: CN-SC837-ART27-BARS
+    regime: CN-OUTBOUND-SC837
+    metric: activity_and_filing_bars
+    values: {no_acceptance_of_applications_years: 3, activity_ban_years: [1, 3]}
+    unit: years
+    pin_cite: "Order 837 arts. 27, 28"
+    verify: false
+    claim_id: CLM-CN-SC837-ART27
+
+  # ── چین: آستانه‌های گزارش و تغییر (T3؛ در انتظار متن رسمی) ──
+  - id: CN-ODI49-REINVEST-PREREPORT
+    regime: CN-OUTBOUND-NDRC-NEW
+    metric: reinvestment_report_lead_time
+    value: 10
+    unit: working_days_before
+    removed_threshold: {old_value: 300000000, old_unit: USD, note: "آستانهٔ ۳۰۰ میلیون دلاری حذف شد"}
+    verify: true
+    claim_id: CLM-CN-ODI49-REPORTING
+  - id: CN-ODI49-EARLY-REPORT
+    regime: CN-OUTBOUND-NDRC-NEW
+    metric: early_report_before_signing_or_commitment
+    value: 100000000
+    unit: USD
+    alternative_trigger: "پروژه‌های مؤثر بر روابط خارجی، بدون آستانهٔ مبلغ"
+    verify: true
+    claim_id: CLM-CN-ODI49-REPORTING
+  - id: CN-ODI49-PROVINCIAL-FILING
+    regime: CN-OUTBOUND-NDRC-NEW
+    metric: provincial_DRC_filing_below
+    value: 300000000
+    unit: USD
+    scope: "بنگاه‌های محلی، غیرحساس"
+    verify: true
+    claim_id: CLM-CN-ODI49-REPORTING
+  - id: CN-ODI49-CHANGE-TRIGGER
+    regime: CN-OUTBOUND-NDRC-NEW
+    metric: article36_monetary_change_trigger
+    values: {percent_of_filed_amount: 20, absolute: 100000000}
+    logic: OR   # متوازی، نه تجمعی
+    unit: "percent | USD"
+    non_monetary_triggers: ["تغییر سرمایه‌گذار", "تغییر عمدهٔ مکان", "تغییر عمدهٔ محتوا/مقیاس", "سایر تعدیلات عمده"]
+    timing: "تکمیل تشریفات تغییر، پیش از وقوع"
+    verify: true
+    claim_id: CLM-CN-ODI49-ARTICLES
+  - id: CN-ODI49-ANNUAL-REPORT
+    regime: CN-OUTBOUND-NDRC-NEW
+    metric: annual_information_report_deadline
+    value: "06-30"
+    unit: month_day
+    as_of: "پایان سال قبل"
+    verify: true
+    claim_id: CLM-CN-ODI49-REPORTING

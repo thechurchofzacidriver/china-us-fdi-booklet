@@ -1,0 +1,139 @@
+# سه‌محوری شدن مدل وضعیت
+schema_change:
+  add_field: operation
+  enum: [active, suspended]
+  applies_to: all regimes and adjacent_regimes
+  note: "متعامد با status و referent. قاعدهٔ وابسته‌ها: status=in_force, operation=suspended"
+
+errata_add:
+  - id: ERR-12
+    was: "قاعدهٔ ۵۰٪ وابسته‌ها (سپتامبر ۲۰۲۵) به‌عنوان کنترل فعال 🟢"
+    now: "معلق از ۲۰۲۵-۱۱-۱۰؛ تمدید تا ۲۰۲۷-۰۱-۱۰ با قاعدهٔ نهایی ۲۰۲۶-۱۱-۰۵ (انتشار ۲۰۲۶-۱۱-۰۹). معلق، نه نسخ‌شده."
+    severity: material
+    affected: ["references/05-adjacent.md"]
+  - id: ERR-13
+    was: "تلافی چین فقط مواد ۲۳–۲۵ فرمان ۸۳۷"
+    now: "پشتهٔ چهارلایه: فرمان ۸۰۳ (۲۰۲۵-۰۳-۲۳) + ۸۳۴ (۲۰۲۶-۰۳-۳۱) + ۸۳۵ (۲۰۲۶-۰۴-۱۳) + ۸۳۷؛ شامل حق دعوای خصوصی و禁执令"
+    severity: enhancement
+    affected: ["references/05-adjacent.md", "chapters/c8.md"]
+
+outline_patch:
+  - chapter: 8
+    action: replace_budget
+    words: 2200
+    reason: "پشتهٔ تلافی چهارلایه + پروندهٔ تعلیق قاعدهٔ وابسته‌ها + پارادوکس آتش‌بس؛ بودجهٔ ۱۴۰۰ ناکافی بود"
+    total_words_target_new: 29400
+
+adjacent_regimes_add:
+  - id: US-EAR-AFFILIATES
+    name_fa: "قاعدهٔ ۵۰٪ وابسته‌ها (BIS)"
+    status: in_force
+    operation: suspended
+    suspended_from: "2025-11-10"
+    suspended_through: "2027-01-10"
+    legal_basis: ["15 CFR pts. 732, 734, 736, 744, 748"]
+    claim_ids: [CLM-EAR-AFFILIATES]
+  - id: US-BIOSECURE
+    name_fa: "BIOSECURE — بخش ۸۵۱ NDAA سال مالی ۲۰۲۶"
+    status: in_force
+    operation: active
+    effective: "2025-12-18"
+    list_deadline: "2026-12-18"
+    claim_ids: [CLM-BIOSECURE]
+  - id: CN-ORDER-803
+    name_fa: "قواعد اجرایی قانون مقابله با تحریم‌های خارجی"
+    status: in_force
+    operation: active
+    effective: "2025-03-23"
+    articles: 22
+    claim_ids: [CLM-CN-ORDER803]
+  - id: CN-ORDER-834
+    name_fa: "مقررات امنیت زنجیرهٔ صناعی و تأمین"
+    status: in_force
+    operation: active
+    effective: "2026-03-31"
+    claim_ids: [CLM-CN-ORDER834]
+  - id: CN-ORDER-835
+    name_fa: "مقررهٔ مقابله با صلاحیت فراسرزمینی ناموجه خارجی"
+    status: in_force
+    operation: active
+    effective: "2026-04-13"
+    scope: mainland_only
+    features: ["شناسایی به رهبری وزارت دادگستری", "منع اجرا + معافیت", "禁执令", "فهرست موجودیت‌های خبیث", "دعوای مدنی", "ارجاع کیفری"]
+    claim_ids: [CLM-CN-ORDER835]
+  - id: CN-CAC-16
+    name_fa: "مقررات تسهیل و تنظیم جریان فرامرزی داده"
+    status: in_force
+    operation: active
+    effective: "2024-03-22"
+    articles: 14
+    claim_ids: [CLM-CN-CAC16]
+
+claims_add:
+  - id: CLM-EAR-AFFILIATES
+    claim_fa: "قاعدهٔ وابسته‌ها: صدور ۲۰۲۵-۰۹-۲۹؛ تعلیق یک‌ساله از ۲۰۲۵-۱۱-۱۰؛ تمدید تا ۲۰۲۷-۰۱-۱۰ با قاعدهٔ نهایی ۲۰۲۶-۱۱-۰۵ (انتشار FR ۲۰۲۶-۱۱-۰۹). معلق نه نسخ."
+    tier: T1
+    confidence: high
+    verification: verified
+    verified_on: "2026-11-29"
+    pin_cite: "FR Doc. 2025-19001; FR Doc. 2025-19846; 91 Fed. Reg. 70,789"
+    note: "شمارهٔ صفحهٔ 91 FR از منبع تجمیع‌گر آمده؛ تاریخ‌ها و مفاد از دو منبع حرفه‌ای مستقل تأیید شد. spot-check صفحه توصیه می‌شود."
+    chapters: [8, 13]
+  - id: CLM-CN-ORDER803
+    claim_fa: "فرمان ۸۰۳، ۲۲ ماده، اجرا ۲۰۲۵-۰۳-۲۳؛ مادهٔ ۹ ابزارها شامل منع سرمایه‌گذاری در چین و منع ارائهٔ داده؛ مادهٔ ۱۸ حق دعوای خصوصی؛ مادهٔ ۱۹ منع اجرای احکام."
+    tier: T1
+    confidence: high
+    verification: verified
+    verified_on: "2026-11-29"
+    pin_cite: "State Council Order No. 803, arts. 9, 13, 17, 18, 19"
+    source_url: "https://www.moj.gov.cn/pub/sfbgw/gwxw/xwyw/202503/t20250324_516274.html"
+    chapters: [8, 11]
+  - id: CLM-CN-ORDER834
+    claim_fa: "فرمان ۸۳۴، انتشار و اجرا ۲۰۲۶-۰۳-۳۱؛ فهرست حوزه‌های کلیدی، پایش ریسک، تحقیق دربارهٔ اقدامات تبعیض‌آمیز."
+    tier: T1
+    confidence: medium
+    verification: pending
+    verify_action: "fetch official Chinese text of Order 834; currently T3 (MoFo) only"
+    blocking: false
+    chapters: [8]
+  - id: CLM-CN-ORDER835
+    claim_fa: "فرمان ۸۳۵، انتشار و اجرا ۲۰۲۶-۰۴-۱۳؛ چهار ماژول؛ وزارت دادگستری رهبر شناسایی؛ اعمال مستقیم فقط سرزمین اصلی."
+    tier: T1
+    confidence: medium
+    verification: pending
+    verify_action: "fetch official Chinese text of Order 835; currently T3 (MoFo) only"
+    blocking: false
+    chapters: [8, 11]
+  - id: CLM-CN-CAC16
+    claim_fa: "CAC Order 16، ۱۴ ماده، اجرا ۲۰۲۴-۰۳-۲۲؛ آستانه‌ها: ارزیابی امنیتی ≥۱ میلیون غیرحساس یا ≥۱۰ هزار حساس یا هر حجم برای CII؛ قرارداد استاندارد ۱۰۰ هزار تا <۱ میلیون غیرحساس یا <۱۰ هزار حساس؛ معافیت <۱۰۰ هزار غیرحساس؛ اعتبار ارزیابی ۳ سال."
+    tier: T1
+    confidence: high
+    verification: verified
+    verified_on: "2026-11-29"
+    pin_cite: "CAC Order No. 16, arts. 5, 7, 8, 9, 13"
+    source_url: "https://www.cac.gov.cn/2024-03/22/c_1712776611775634.htm"
+    chapters: [8]
+  - id: CLM-BIOSECURE
+    claim_fa: "BIOSECURE به‌عنوان بخش ۸۵۱ NDAA ۲۰۲۶ تصویب ۲۰۲۵-۱۲-۱۸؛ محدودیت تدارکات و کمک فدرال؛ مهلت فهرست OMB تا ۲۰۲۶-۱۲-۱۸."
+    tier: T1
+    confidence: medium
+    verification: pending
+    verify_action: "confirm § 851 text and OMB list deadline in Pub. L. 119-60"
+    blocking: false
+    chapters: [9, 13]
+  - id: CLM-CN-DATA
+    action: supersede
+    replaced_by: CLM-CN-CAC16
+    note: "ادعای مبهم DSL/PIPL با متن دقیق CAC 16 جایگزین شد؛ blocking رفع شد"
+
+thresholds_add:
+  - {id: CN-DATA-ASSESSMENT-PI, regime: CN-CAC-16, metric: security_assessment_PI_threshold, value: 1000000, unit: persons_non_sensitive, cumulative_from: "01-01", pin_cite: "CAC 16 art. 7", verify: false}
+  - {id: CN-DATA-ASSESSMENT-SENSITIVE, regime: CN-CAC-16, metric: security_assessment_sensitive_threshold, value: 10000, unit: persons_sensitive, pin_cite: "CAC 16 art. 7", verify: false}
+  - {id: CN-DATA-SCC-LOWER, regime: CN-CAC-16, metric: standard_contract_lower_bound, value: 100000, unit: persons_non_sensitive, pin_cite: "CAC 16 art. 8", verify: false}
+  - {id: CN-DATA-EXEMPT, regime: CN-CAC-16, metric: full_exemption_below, value: 100000, unit: persons_non_sensitive, excludes: sensitive_PI_and_important_data, pin_cite: "CAC 16 art. 5(4)", verify: false}
+  - {id: CN-DATA-ASSESSMENT-VALIDITY, regime: CN-CAC-16, metric: assessment_validity, value: 3, unit: years, extendable_by: 3, extension_lead_working_days: 60, pin_cite: "CAC 16 art. 9", verify: false}
+  - {id: EAR-AFFILIATES-OWNERSHIP, regime: US-EAR-AFFILIATES, metric: ownership_trigger, value: 50, unit: percent, aggregation: "individual or aggregate, direct or indirect", operation: suspended, pin_cite: "15 CFR pt. 744", verify: false}
+
+events_add:
+  - {date: "2026-12-18", type: text, event_fa: "مهلت انتشار فهرست اولیهٔ شرکت‌های زیست‌فناوری مورد نگرانی توسط OMB (BIOSECURE)", action: "فصل ۹ و ۱۳؛ ۱۹ روز پس از snapshot", status: imminent}
+  - {date: "2027-01-10", type: operation, event_fa: "بازگشت مقر قاعدهٔ ۵۰٪ وابسته‌ها در صورت عدم تمدید", action: "flip operation suspended→active؛ بازتولید فصل ۸", status: scheduled}

@@ -1,0 +1,169 @@
+snapshot_date: "2026-11-29"
+# status: in_force | adopted_pending | proposed
+# referent: active | lapsed | not_applicable   ← وضعیت مصداق، جدا از وضعیت هنجار
+regimes:
+  - id: US-INBOUND-CFIUS
+    jurisdiction: US
+    direction: inbound
+    name_fa: "کمیتهٔ سرمایه‌گذاری خارجی در آمریکا (CFIUS)"
+    status: in_force
+    referent: active
+    legal_basis: ["50 U.S.C. § 4565", "31 CFR pt. 800", "31 CFR pt. 802", "EO 14083"]
+    mechanism: review_mitigate_block
+    scope_basis: transaction_asset
+    sector_logic: sector_agnostic_TID
+    standard: national_security
+    extraterritorial: false
+    look_through: true
+    greenfield_covered: false
+    portfolio_covered: false
+    retaliation: false
+    timing_philosophy: pre_closing
+    process_days: {declaration_lead: 30, review: 45, investigation: 45, presidential: 15}
+    penalties: ["mitigation", "withdrawal", "divestiture", "presidential_block"]
+    transparency: medium
+    confidence: high
+    verified_on: "2026-11-29"
+    claim_ids: [CLM-CFIUS-FIRRMA, CLM-CFIUS-TID, CLM-CFIUS-PROCESS, CLM-CFIUS-AFIP, CLM-CFIUS-GREENFIELD]
+
+  - id: US-OUTBOUND-OISP
+    jurisdiction: US
+    direction: outbound
+    name_fa: "برنامهٔ امنیت سرمایه‌گذاری خروجی (OISP) — لایهٔ جاری"
+    status: in_force
+    referent: active
+    legal_basis: ["EO 14105", "89 Fed. Reg. 90,398 (Nov. 15, 2024)", "31 CFR pt. 850"]
+    effective: "2025-01-02"
+    mechanism: prohibit_notify
+    scope_basis: person_sector
+    sector_logic: sector_specific
+    covered_sectors_current: ["semiconductors_microelectronics", "quantum_information", "AI_systems"]
+    standard: national_security_foreign_policy
+    extraterritorial: true
+    look_through: true
+    greenfield_covered: true
+    portfolio_covered: false
+    retaliation: false
+    timing_philosophy: post_closing
+    notify_days_after_completion: 30
+    penalties: ["IEEPA_civil", "IEEPA_criminal", "compelled_divestment"]
+    exemptions: ["publicly_traded", "investment_company", "LP_le_2M", "derivatives", "intracompany"]
+    transparency: low
+    confidence: high
+    verified_on: "2026-11-29"
+    claim_ids: [CLM-OISP-EO14105, CLM-OISP-850, CLM-OISP-GREENFIELD]
+
+  - id: US-OUTBOUND-COINS
+    jurisdiction: US
+    direction: outbound
+    name_fa: "COINS — لایهٔ قانونی و آیین‌نامهٔ پیشنهادی"
+    status: proposed          # Subtitle C: احکام نیازمند آیین‌نامه؛ متن پیشنهادی 🔴
+    referent: active
+    legal_basis: ["Pub. L. No. 119-60 (Dec. 18, 2025)", "91 Fed. Reg. 67,396 (Oct. 26, 2026)"]
+    enacted: "2025-12-18"
+    comment_deadline: "2026-12-07"
+    final_rule_deadline: "2027-03-13"
+    mechanism: prohibit_notify
+    scope_basis: person_sector
+    sector_logic: sector_specific
+    sectors_statutory: ["semiconductors_microelectronics", "AI_systems", "quantum_information", "HPC_supercomputing", "hypersonic_systems"]
+    sectors_discretionary_add: ["biotechnology"]
+    terminology_note: "SI جای AI به‌موجب EO 14434؛ انبساط ماهوی جداگانه"
+    countries_statutory:
+      - {name: PRC_incl_HK_Macau, referent: active}
+      - {name: Cuba, referent: active}
+      - {name: Iran, referent: active}
+      - {name: North_Korea, referent: active}
+      - {name: Russia, referent: active}
+      - {name: Venezuela_Maduro_regime, referent: lapsed, note: "به‌رسمیت‌شناختن دلسی رودریگس در ۲۰۲۶-۰۳-۰۵؛ مصداق ندارد اما قاعده می‌تواند از مسیر مالکیت/کنترل اعمال شود"}
+    standard: national_security_foreign_policy
+    extraterritorial: true
+    look_through: true
+    greenfield_covered: true
+    portfolio_covered: false
+    retaliation: false
+    timing_philosophy: post_closing
+    statute_rule_gaps: ["فهرست عمومی اشخاص پوشش‌داده‌شده الزامی شد اما در NPRM ساخته نشد"]
+    confidence: high
+    verified_on: "2026-11-29"
+    claim_ids: [CLM-COINS-ENACT, CLM-COINS-450, CLM-COINS-SECTORS-5, CLM-COINS-NPRM, CLM-COINS-VENEZUELA, CLM-SI-RENAME, CLM-COINS-LIST-GAP]
+
+  - id: CN-OUTBOUND-SC837
+    jurisdiction: CN
+    direction: outbound
+    name_fa: "فرمان شورای دولتی شمارهٔ ۸۳۷ — مقررهٔ جامع对外投资"
+    status: in_force          # اصلاح‌شده از adopted_pending
+    referent: active
+    legal_basis: ["国务院令第837号", "《对外关系法》", "《对外贸易法》"]
+    adopted: "2026-04-17"
+    signed: "2026-05-05"
+    published: "2026-06-01"
+    effective: "2026-07-01"
+    articles: 34
+    mechanism: approve_file_report
+    scope_basis: person_lifecycle
+    sector_logic: security_plus_industrial_plus_fx_plus_protection
+    standard: national_security_plus_development_interests
+    covers_individuals: true
+    covers_lifecycle: true
+    covers_portfolio: true          # مادهٔ ۳۳
+    covers_reinvestment: true       # مادهٔ ۳۳
+    non_cash_contributions_count: true
+    deemed_export_control: true     # مادهٔ ۱۳
+    evidence_export_control: true   # مادهٔ ۲۲
+    retaliation: true               # مواد ۲۳–۲۵
+    timing_philosophy: pre_commitment
+    penalties: ["fine_0.1_to_1_percent_of_investment_amount", "confiscation", "forced_disposal", "activity_ban_1_to_3y", "filing_bar_3y", "personal_fine_CNY"]
+    transparency: low
+    confidence: high
+    verified_on: "2026-11-29"
+    claim_ids: [CLM-CN-SC837, CLM-CN-SC837-SCOPE, CLM-CN-SC837-ART15, CLM-CN-SC837-ART27, CLM-CN-SC837-ART13, CLM-CN-SC837-ART22, CLM-CN-SC837-RETALIATION]
+
+  - id: CN-OUTBOUND-NDRC-NEW
+    jurisdiction: CN
+    direction: outbound
+    name_fa: "تدابیر مدیریت对外投资 — NDRC Order No. 49 (2026)"
+    status: adopted_pending   # 🟡 تا ۲۰۲۶-۱۲-۰۱
+    referent: active
+    legal_basis: ["国家发展和改革委员会令第49号 (2026)"]
+    published: "2026-10-22"
+    effective: "2026-12-01"
+    repeals: "NDRC Order No. 11 (2017)"
+    mechanism: approve_file_report
+    tiered: {sensitive: approval_核准, non_sensitive_direct: filing_备案, non_sensitive_reinvestment: report_报告}
+    individuals_filing_authority: "DRC استانی محل ثبت خانوار یا اقامت عادی"
+    substance_over_form: true       # مادهٔ ۷۱ (T3؛ در انتظار تأیید)
+    change_triggers_article: 36     # T3؛ در انتظار تأیید
+    fx_linkage: SAFE
+    retaliation: true
+    timing_philosophy: pre_implementation
+    confidence: medium
+    verified_on: null
+    claim_ids: [CLM-CN-ODI49-IDENT, CLM-CN-ODI49-ARTICLES, CLM-CN-ODI49-REPORTING]
+
+  - id: CN-OUTBOUND-LEGACY
+    jurisdiction: CN
+    direction: outbound
+    name_fa: "لایهٔ پیشین خروجی چین"
+    status: in_force
+    referent: active
+    legal_basis: ["NDRC Order 11 (2017) — نسخ از ۲۰۲۶-۱۲-۰۱", "MOFCOM Order 3 (2014)", "SAFE Circular 37 (2014)"]
+    mechanism: approve_file
+    covers_individuals_via: "SAFE 37 (SPV رفت‌وبرگشتی)"
+    confidence: high
+    verified_on: "2026-11-29"
+    claim_ids: [CLM-CN-NDRC11, CLM-CN-SAFE37]
+
+  - id: CN-INBOUND-FIL
+    jurisdiction: CN
+    direction: inbound
+    name_fa: "قانون سرمایه‌گذاری خارجی + فهرست منفی + بررسی امنیتی Order 37"
+    status: in_force
+    referent: active
+    legal_basis: ["《外商投资法》 (2020)", "Negative List", "《外商投资安全审查办法》 Order 37 (2021)"]
+    mechanism: neglist_security
+    sector_logic: industrial_plus_security
+    retaliation: false
+    confidence: medium
+    verified_on: null
+    claim_ids: [CLM-CN-FIL, CLM-CN-ORDER37, CLM-CN-DATA]

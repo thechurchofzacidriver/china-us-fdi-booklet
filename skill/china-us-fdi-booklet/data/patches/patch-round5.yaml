@@ -1,0 +1,16 @@
+chapters_completed: [3, 4, 5, 6, 7, 7-patch, 7-patch2, 8, 9, 10, 11]
+
+outline_check:
+  c10: {words_target: 2200, required: [10_scenarios, gate_matrix_each], status: met}
+  c11: {words_target: 2400, required: [policy_options, network_view], status: met}
+
+# واچ‌لیست افزوده برای قسمت‌های باقی‌مانده کتاب‌چه
+events_add:
+  - {date: "2026-12-18", type: text, event_fa: "مهلت قانونی OMB برای فهرست اولیه BIOSECURE",
+     action: "به‌روزرسانی فصل ۹ (بیوتک) و فصل ۸ (بردار تدارکات)", status: upcoming}
+  - {date: "2026-11-30", type: text, event_fa: "لازم‌الاجرا شدن Order 49 (فردای snapshot)",
+     action: "flip 🟡→🟢 در regimes.yaml؛ پانوشت‌های فصل‌های ۵ و ۷ که با snapshot نوشته شده‌اند دست نمی‌خورند", status: imminent}
+
+lint_notes:
+  - "فصل ۱۰ و ۱۱ هیچ عدد آماری CFIUS (claim CLM-CFIUS-STATS) ندارند — عمدی، تا تأیید گزارش سالانه"
+  - "پانوشت‌های فصل ۱۱ به claims موجود حل می‌شوند؛ claim جدید blockingای افزوده نشد"

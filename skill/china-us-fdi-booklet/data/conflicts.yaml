@@ -1,0 +1,9 @@
+# دفتر اختلاف منابع — اختلاف حذف نمی‌شود، ثبت می‌شود. ادعایی با verification: conflict باید conflict_id معتبر داشته باشد.
+# قالب هر ردیف:
+# - id: CF-01
+#   topic: موضوع
+#   a: {value: "...", source: "...", pin_cite: "..."}
+#   b: {value: "...", source: "...", pin_cite: "..."}
+#   resolution: "تعریف/سال/حوزهٔ متفاوت؟ تا حل نشده هر دو سو با برچسب"
+#   status: open | resolved
+conflicts: []

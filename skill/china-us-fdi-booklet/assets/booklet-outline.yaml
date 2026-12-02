@@ -1,0 +1,22 @@
+# Output contract. Each chapter: word budget + required elements + source refs.
+language: fa
+audience: policymakers
+formats: [md, pdf]
+citation_style: bluebook_endnotes_per_chapter
+total_words_target: 28600
+chapters:
+  - {n: 0,  title: "پیش‌ماده: تاریخ، دامنه، روش، سلب مسئولیت", words: 600,  ref: "00-snapshot", required: [snapshot_stamp, disclaimer, method]}
+  - {n: 1,  title: "خلاصهٔ اجرایی", words: 1500, ref: "06-framework", required: [10_findings, four_gates_map, policy_takeaways]}
+  - {n: 2,  title: "چارچوب مفهومی: امنیتی‌سازی سرمایه", words: 1800, ref: "06-framework", required: [taxonomy, four_gates_figure]}
+  - {n: 3,  title: "آمریکا — ورودی: CFIUS", words: 2600, ref: "01-us-inbound", required: [threshold_table, timeline_figure, china_practice]}
+  - {n: 4,  title: "آمریکا — خروجی: OISP → COINS", words: 2600, ref: "02-us-outbound", required: [three_state_table, self_executing_split]}
+  - {n: 5,  title: "چین — خروجی: ۸۳۷ + NDRC", words: 2600, ref: "03-cn-outbound", required: [decision_tree, approval_vs_filing, penalty_base]}
+  - {n: 6,  title: "چین — ورودی: FIL + Order 37", words: 1800, ref: "04-cn-inbound", required: [sector_table, neglist, VIE_data]}
+  - {n: 7,  title: "تحلیل تطبیقی (۱۲ محور)", words: 3200, ref: "06-framework", required: [matrix_12_axes, asymmetries, theses], pilot: true}
+  - {n: 8,  title: "هم‌انباشت رژیم‌ها و توالی", words: 1400, ref: "05-adjacent", required: [gantt, conflict_of_duties]}
+  - {n: 9,  title: "عمق‌بخشی بخشی", words: 2000, ref: "05-adjacent", required: [sector_cards]}
+  - {n: 10, title: "پلی‌بوک سناریو (لنز سیاستی)", words: 2200, ref: "07-scenarios", required: [10_scenarios, gate_matrix_each]}
+  - {n: 11, title: "دلالت‌های راهبردی و سیاستی", words: 2400, ref: "08-policy-implications", required: [policy_options, network_view]}
+  - {n: 12, title: "کشورهای ثالث و زاویهٔ ایران", words: 1600, ref: "08-policy-implications", required: [iran_delta_caveat, third_country_design]}
+  - {n: 13, title: "چشم‌انداز ۲۰۲۷–۲۸ + واچ‌لیست", words: 1400, ref: "00-snapshot", required: [3_scenarios, dated_watchlist]}
+  - {n: 14, title: "پیوست‌ها: واژه‌نامه، منابع، جداول، changelog", words: 1500, ref: "09-glossary-fa-en", required: [glossary, source_register, changelog]}

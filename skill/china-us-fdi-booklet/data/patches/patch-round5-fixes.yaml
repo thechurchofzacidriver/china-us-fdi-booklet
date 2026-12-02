@@ -1,0 +1,48 @@
+# اصلاح نقص‌های کشف‌شده در بازبینی دستی — پیش از هر اجرا اعمال شود
+claims_fix:
+  - id: CLM-CN-NEGLIST
+    action: dedupe          # در patch-round2 اشتباهاً add شد؛ باید replace باشد
+  - id: CLM-CN-NDRC-NEW
+    action: supersede
+    replaced_by: [CLM-CN-ODI49-IDENT, CLM-CN-ODI49-ARTICLES, CLM-CN-ODI49-REPORTING]
+  - id: CLM-BIOSECURE
+    action: downgrade
+    tier: T3
+    confidence: medium
+    verification: pending
+    blocking: true
+    verify_action: "fetch Pub. L. 119-60 § 851 text; T1 not yet obtained"
+  - id: CLM-IRAN-EO-CITES
+    action: add
+    claim_fa: "پین‌سایت‌های چهار فرمان اجرایی ایران و شمارهٔ § 560.210 از حافظه نوشته شده و تأیید نشده."
+    tier: T4
+    confidence: low
+    verification: pending
+    blocking: true
+    verify_action: "fetch FR pages for EO 13846/13902/13871/13599 + eCFR 31 CFR 560 subpart B section number for new-investment prohibition"
+    affected: ["chapters/c12.md"]
+  - id: CLM-COINS-SUBTITLE-B
+    action: keep
+    blocking: true          # all_resolved:true در final-patch باطل است
+
+blocking_status:
+  all_resolved: false
+  blocking_open: [CLM-COINS-SUBTITLE-B, CLM-BIOSECURE, CLM-IRAN-EO-CITES]
+
+events_fix:
+  - {date: "2027-06-30", type: operation, event_fa: "نخستین مهلت گزارش سالانهٔ Order 49 art. 54", action: "چرخهٔ فعال‌سازی مادهٔ ۵۴", status: scheduled}
+  - note: "پس از این افزوده، events=11؛ جدول فصل ۱۳ باید با آن هم‌تراز شود"
+
+text_fix:
+  - {file: c12.md, find: "مش mol", replace: "مشمول"}
+  - {file: c9.md,  find: "capaz", replace: "قادر به"}
+  - {file: c9.md,  find: "capable", replace: "قادر به"}
+  - {file: c9.md,  find: "مدل开源", replace: "مدل متن‌باز"}
+  - {file: c8.md,  find: "regimes‌ها", replace: "رژیم‌ها"}
+  - {file: c5.md,  find: "۵‰–۱۰٪‰", replace: "۵‰–۱۰‰"}
+  - {file: c5.md,  find: "قاعدهٔ部门", replace: "قاعدهٔ وزارتی"}
+  - {file: c0.md,  find: "قاعدهٔ部门", replace: "قاعدهٔ وزارتی"}
+  - {file: c7.md,  find: "هدف制度ی", replace: "هدف نهادی"}
+  - {file: c13.md, find: "منشترشده", replace: "منتشرشده"}
+
+chapters_requiring_endnotes: [1, 2]

@@ -1,0 +1,102 @@
+errata_add:
+  - id: ERR-09
+    was: "نرخ بالای توافق‌نامهٔ تسکین به‌عنوان وضعیت جاری CFIUS"
+    now: "بند 2(g) یادداشت ۲۰۲۵-۰۲-۲۱ دستور توقف تسکین بازپایان برای کشورهای متخاصم را می‌دهد؛ نرخ بالا رویهٔ تاریخی است نه جهت سیاست"
+    severity: material
+    affected: ["references/01-us-inbound.md", "chapters/c3.md"]
+  - id: ERR-10
+    was: "برنامهٔ «سرمایه‌گذار شناخته‌شده» (KIP) به‌عنوان مندرج در یادداشت"
+    now: "متن یادداشت فرایند fast-track را مقرر می‌کند (بند 2(c))؛ نام KIP در متن نیست"
+    severity: citation
+    affected: ["references/00-snapshot.md", "references/01-us-inbound.md"]
+  - id: ERR-11
+    was: "شدت ضمانت اجرا بدون دادهٔ اجرایی مقایسه شده بود"
+    now: "پروندهٔ Amidi: جریمه ۲۱۶٫۳٪ مبلغ سرمایه‌گذاری برای تخلف اعلامی؛ سقف چین ۱٪ و تخلف اعلامی بدون جریمهٔ نقدی"
+    severity: enhancement
+    affected: ["chapters/c7.md §7.5"]
+    fix: "chapters/c7-patch2.md"
+
+claims_update:
+  - id: CLM-CFIUS-AFIP
+    action: replace
+    tier: T1
+    confidence: high
+    verification: verified
+    verified_on: "2026-11-29"
+    pin_cite: "America First Investment Policy memo §§ 2(b),(c),(f),(g),(h), 4 (Feb. 21, 2025)"
+    source_url: "https://www.whitehouse.gov/presidential-actions/2025/02/america-first-investment-policy/"
+    blocking: false
+  - id: CLM-COINS-STRUCTURE
+    action: add
+    claim_fa: "COINS در Title LXXXV NDAA؛ Subtitle C، Title VIII جدید به DPA 1950 می‌افزاید (50 U.S.C. §§ 4581–4589)؛ آیین‌نامهٔ پیشنهادی در Part 851 مستقل."
+    tier: T1
+    confidence: high
+    verification: verified
+    verified_on: "2026-11-29"
+    pin_cite: "Pub. L. 119-60 tit. LXXXV subtit. C"
+    source_url: "https://www.govinfo.gov/app/details/PLAW-119publ60"
+    chapters: [4]
+  - id: CLM-COINS-SUNSET
+    action: add
+    claim_fa: "احکام Title VIII پس از هفت سال منقضی می‌شوند مگر تمدید کنگره (۲۰۳۲-۱۲-۱۸)."
+    tier: T3
+    confidence: medium
+    verification: pending
+    verify_action: "confirm sunset clause in Pub. L. 119-60 tit. LXXXV subtit. C text"
+    blocking: false
+    chapters: [4, 13]
+  - id: CLM-COINS-SUBTITLE-B
+    action: keep
+    verification: pending
+    blocking: true
+    note: "هنوز T1 نشده؛ در فصل ۴ با برچسب نیازمند تأیید آمده"
+  - id: CLM-OISP-ENFORCEMENT
+    action: add
+    claim_fa: "نخستین جریمهٔ مدنی OISP: صدور ژوئیه ۲۰۲۶، اعلام ۷ اکتبر ۲۰۲۶؛ ۲۰۰٬۰۰۰ دلار علیه Amidi LLC برای عدم اعلام سرمایه‌گذاری ۱۹ آوریل ۲۰۲۵ صندوق چینی تحت کنترل به مبلغ ≈۹۲٬۴۷۸ دلار در Noematrix؛ کشف از پایش بازار."
+    tier: T1
+    confidence: high
+    verification: verified
+    verified_on: "2026-11-29"
+    pin_cite: "Treasury Press Release (Oct. 7, 2026); Treasury OISP Enforcement page"
+    source_url: "https://home.treasury.gov/news/press-releases/sb0652"
+    chapters: [4, 7, 11]
+  - id: CLM-OISP-AI-THRESHOLDS
+    action: add
+    claim_fa: "آستانه‌های جاری AI: ممنوع >۱۰^۲۵ (یا >۱۰^۲۴ با دادهٔ توالی زیستی)؛ قابل اعلام >۱۰^۲۳ یا کاربردهای معین؛ معافیت fine-tuning داخلی غیرتجاری."
+    tier: T1
+    confidence: high
+    verification: verified
+    verified_on: "2026-11-29"
+    pin_cite: "31 C.F.R. §§ 850.208, 850.217(d), 850.224(j)–(k), 850.217 note 3"
+    source_url: "https://www.law.cornell.edu/cfr/text/31/850.217"
+    chapters: [4, 9]
+  - id: CLM-CFIUS-REALESTATE
+    action: add
+    claim_fa: "Part 802: نزدیکی ۱ مایل، برد گسترده ۹۹ مایل؛ پیوست A چهار بخش شامل مناطق فراساحلی؛ هزینهٔ ثبت پلکانی تا ۳۰۰٬۰۰۰ دلار."
+    tier: T1
+    confidence: high
+    verification: verified
+    verified_on: "2026-11-29"
+    pin_cite: "31 C.F.R. §§ 802.211, 802.236, 802.1101, pt. 802 app. A"
+    source_url: "https://www.ecfr.gov/current/title-31/part-802"
+    chapters: [3, 7]
+  - id: CLM-CFIUS-STATS
+    action: add
+    claim_fa: "آمار کمی رویهٔ CFIUS (تعداد اظهارنامه/اعلان، نرخ تسکین، پرونده‌های چینی)."
+    tier: T2
+    confidence: low
+    verification: pending
+    verify_action: "fetch latest CFIUS Annual Report to Congress; no numbers may be used until verified"
+    blocking: false
+    note: "فصل ۳ عمداً هیچ عدد آماری ندارد"
+    chapters: [3, 11]
+
+thresholds_add:
+  - {id: OISP-ENFORCEMENT-RATIO, regime: US-OUTBOUND-OISP, metric: first_penalty_to_investment_ratio, value: 216.3, unit: percent, raw: {penalty_USD: 200000, investment_USD: 92478}, pin_cite: "Treasury Press Release Oct. 7, 2026", verify: false}
+  - {id: CN-REALESTATE-PROXIMITY, regime: US-INBOUND-CFIUS, metric: close_proximity, value: 1, unit: mile, pin_cite: "31 C.F.R. § 802.236", verify: false}
+  - {id: CN-REALESTATE-EXTENDED, regime: US-INBOUND-CFIUS, metric: extended_range, value: 99, unit: mile, pin_cite: "31 C.F.R. pt. 802", verify: false}
+  - {id: OISP-AI-PROHIBITED-COMPUTE, regime: US-OUTBOUND-OISP, metric: prohibited_AI_compute, values: {general: 1e25, biological_sequence: 1e24}, unit: computational_operations, pin_cite: "31 C.F.R. § 850.224(j)–(k)", verify: false}
+  - {id: OISP-AI-NOTIFIABLE-COMPUTE, regime: US-OUTBOUND-OISP, metric: notifiable_AI_compute, value: 1e23, unit: computational_operations, pin_cite: "31 C.F.R. § 850.217(d)(3)", verify: false}
+
+events_add:
+  - {date: "2032-12-18", type: text, event_fa: "غروب هفت‌سالهٔ Title VIII DPA (در صورت تأیید T1)", action: "سناریوی انقضا در فصل ۱۳", status: conditional}

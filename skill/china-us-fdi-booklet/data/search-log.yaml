@@ -1,0 +1,15 @@
+# ثبت جست‌وجو — نبودِ شواهد فقط با ردّ جست‌وجو «confirmed-gap» می‌شود (verification: confirmed-gap نیازمند ردیفی با همین claim_id).
+# اضافه‌کردن: python scripts/log_search.py CLM-ID "پرس‌وجو" "منبع/دامنه‌های دیده‌شده" "نتیجه"
+# قالب: - {date: 'YYYY-MM-DD', claim_id: CLM-…, query: "...", sources: "...", result: "..."}
+searches:
+- date: '2026-12-02'
+  claim_id: CLM-CN-ORDER37-ART22-GAP
+  query: CSRC measures Order 37 article 22 securities; 证监会 外商投资安全审查 证券 办法
+  sources: chinalawtranslate.com; UNCTAD IPD; Lexology; DeHeng; datacompliancechina (all quote art. 22
+    only)
+  result: '2026-12-02: هیچ مقررهٔ اجرایی CSRC یافت نشد؛ همهٔ منابع فقط خود مادهٔ ۲۲ را نقل می‌کنند'
+- date: '2026-12-02'
+  claim_id: CLM-CN-ORDER835-SCOPE
+  query: 835号令 全文 香港 澳门 特别行政区
+  sources: gov.cn/zhengce/content/202604/content_7065398.htm (متن رسمی)
+  result: متن ۲۰ ماده‌ای هیچ‌جا از هنگ‌کنگ/ماکائو/SAR نام نمی‌برد؛ ماده‌ای به نام دامنهٔ اعمال ندارد

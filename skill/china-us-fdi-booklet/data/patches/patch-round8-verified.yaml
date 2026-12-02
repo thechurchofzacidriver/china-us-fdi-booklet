@@ -1,0 +1,63 @@
+errata_add:
+  - id: ERR-14
+    was: "31 C.F.R. § 560.210(a) به‌عنوان ممنوعیت سرمایه‌گذاری جدید"
+    now: "§ 560.210 = Exempt transactions. بخش درست § 560.207 (Prohibited investment) است؛ متن آن مقید به «except as otherwise authorized» و لنگر آن مالکیت/کنترل دولت ایران است."
+    severity: material
+    affected: [c12.md, c1.md]
+    fix: chapters/c12-patch.md
+  - id: ERR-15
+    was: "E.O. 13902 → 85 Fed. Reg. 2,023"
+    now: "85 Fed. Reg. 2,003 (از یادداشت Authority در eCFR pt. 560)"
+    severity: citation
+    affected: [c12.md]
+  - id: ERR-16
+    was: "c13-6 → Order 49 arts. 33, 54"
+    now: "Order 49 art. 54 فقط؛ تدابیر حقیقی در Order 837 art. 33"
+    severity: citation
+    affected: [c13.md]
+
+claims_update:
+  - id: CLM-IRAN-EO-CITES
+    action: replace
+    claim_fa: "ممنوعیت سرمایه‌گذاری جدید در ایران: 31 CFR § 560.207، مقید به استثنائات مجوز، لنگر مالکیت/کنترل دولت ایران. پین‌سایت EO 13599/13846/13902 از یادداشت Authority در eCFR pt. 560 تأیید شد."
+    tier: T1
+    confidence: high
+    verification: verified
+    verified_on: "2026-11-29"
+    pin_cite: "31 C.F.R. § 560.207; authority note to 31 C.F.R. pt. 560"
+    source_url: "https://www.ecfr.gov/current/title-31/part-560/section-560.207"
+    blocking: false
+    tags_removable_in: [c1.md, c12.md]
+  - id: CLM-IRAN-EO13871
+    action: add
+    claim_fa: "E.O. 13871 (بخش فلزات) در مبنای ITSR نیامده؛ ربط آن به سرمایه‌گذاری ثانویه است."
+    tier: T4
+    confidence: low
+    verification: pending
+    blocking: false
+    note: "از استدلال اصلی فصل ۱۲ حذف شد؛ در صورت نیاز باید جدا fetch شود"
+  - id: CLM-BIOSECURE
+    action: partial_upgrade
+    verified_part: "شمارهٔ بخش ۸۵۱ و عنوان «Prohibition on contracting with certain biotechnology providers» در فهرست مندرجات قانون تصویب‌شده تأیید شد."
+    pin_cite: "Pub. L. No. 119-60, § 851 (Dec. 18, 2025)"
+    source_url: "https://www.govinfo.gov/content/pkg/PLAW-119publ60/html/PLAW-119publ60.htm"
+    tier: T1
+    confidence: high
+    verification: verified
+    still_pending: "متن ماده: سه ممنوعیت، مهلت یک‌سالهٔ OMB، سازوکار فهرست"
+    blocking: false
+    tags_remain_on: ["مهلت ۱۸ دسامبر ۲۰۲۶"]
+  - id: CLM-COINS-SUBTITLE-B
+    action: keep
+    verification: pending
+    blocking: true
+    note: "استخراج NDAA به Title LXXXV نرسید. از فهرست مندرجات S.1071 نشانه‌هایی هست (Subtitle B—Imposition of Sanctions, Sec. 8511–8513) اما تأیید T1 نشده."
+  - id: CLM-COINS-SUNSET
+    action: keep
+    verification: pending
+    blocking: false
+
+blocking_status:
+  all_resolved: false
+  blocking_open: [CLM-COINS-SUBTITLE-B]
+  resolved_this_round: [CLM-IRAN-EO-CITES, CLM-BIOSECURE]
