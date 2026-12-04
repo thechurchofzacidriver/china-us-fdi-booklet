@@ -10,14 +10,17 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 def localize_footnotes(md, n):
     """Convert [^cN-k] refs+defs into superscript + per-chapter numbered endnotes."""
     defs = dict(re.findall(r'^\[\^(c%d-\d+)\]:\s*(.+)$' % n, md, re.M))
-    order, seen = [], set()
+    order = []
     def repl(m):
         key = m.group(1)
-        if key not in seen:
-            seen.add(key); order.append(key)
+        if key not in order:
+            order.append(key)
         return f"<sup>{order.index(key)+1}</sup>"
-    body = re.sub(r'\[\^(c%d-\d+)\]' % n, repl, md)
-    body = re.sub(r'^\[\^(c%d-\d+)\]:.*$\n?' % n, '', body, flags=re.M)
+    # definition lines must be removed BEFORE refs are rewritten, otherwise they
+    # turn into "<sup>k</sup>: ..." and stay inside the body text
+    body = re.sub(r'^\[\^c%d-\d+\]:.*$\n?' % n, '', md, flags=re.M)
+    body = re.sub(r'\[\^(c%d-\d+)\]' % n, repl, body)
+    order += [k for k in defs if k not in order]
     body = re.sub(r'^## منابع و پانوشت‌های فصل.*$', '', body, flags=re.M)
     if order:
         notes = "\n\n## منابع و پانوشت‌های فصل\n\n<div class=\"endnotes\">\n\n"
