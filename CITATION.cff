@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "اگر از این کتابچه استفاده می‌کنید، لطفاً به این شکل ارجاع دهید. / Please cite as below."
+title: "China–US FDI: national-security regimes (Persian policy booklet)"
+type: book
+version: "2.1"   # from skill/china-us-fdi-booklet/CHANGELOG.md
+date-released: 2026-11-29   # data snapshot date
+authors:
+  - name: "TODO: author name as it should appear in citations"   # LICENSE: Copyright (c) 2026 AcidRiver
+license: CC-BY-NC-4.0
+url: "https://thechurchofzacidriver.github.io/china-us-fdi-booklet/book/"
+repository: "https://github.com/thechurchofzacidriver/china-us-fdi-booklet"
+languages: [fa]
+keywords: [fdi, cfius, china, national-security, persian]
