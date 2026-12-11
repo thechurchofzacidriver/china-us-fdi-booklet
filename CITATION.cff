@@ -5,7 +5,7 @@ type: book
 version: "2.1"   # from skill/china-us-fdi-booklet/CHANGELOG.md
 date-released: 2026-11-29   # data snapshot date
 authors:
-  - name: "TODO: author name as it should appear in citations"   # LICENSE: Copyright (c) 2026 AcidRiver
+  - name: "AcidRiver"
 license: CC-BY-NC-4.0
 url: "https://thechurchofzacidriver.github.io/china-us-fdi-booklet/book/"
 repository: "https://github.com/thechurchofzacidriver/china-us-fdi-booklet"
